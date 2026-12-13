@@ -1,0 +1,8 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // SOLO PARA PRUEBAS: abiertas a cualquiera que tenga la URL.
+    match /games/{id}  { allow read, write: if true; }
+    match /leases/{id} { allow read, write: if true; }
+  }
+}
