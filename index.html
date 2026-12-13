@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="es"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>MoneyChess demo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Demo jugable de ajedrez con apuestas en SOL simulado sobre una devnet de Solana ficticia: wallet de práctica, firma de transacciones, escrow del pozo con comisión del 2%, retiro con comisión del 1%, torneo de cuatro con 5%. Se juega contra un bot o en línea contra otra persona. Piezas animadas y arrastrables con efectos de partículas al capturar. Tema oscuro neón en violeta y verde, similar a una app cripto.">
@@ -103,7 +103,7 @@ h3{font-size:.92rem}
 .sq.chk::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--chk) 0,rgba(255,77,109,0) 74%);animation:chk 1s ease-in-out infinite}
 @keyframes chk{50%{opacity:.45}}
 .sq.hint::after{content:"";position:absolute;left:36%;top:36%;width:28%;height:28%;border-radius:50%;background:var(--hint)}
-.sq.cap::after{content:"";position:absolute;inset:5%;border-radius:50%;border:max(3px,.9cqw) solid var(--hint)}
+.sq.cp::after{content:"";position:absolute;inset:5%;border-radius:50%;border:max(3px,.9cqw) solid var(--hint)}
 .rk,.fl{position:absolute;font:600 max(9px,1.7cqw)/1 var(--font-mono);opacity:.75;pointer-events:none;font-style:normal}
 .rk{top:4%;left:5%}.fl{bottom:4%;right:6%}
 .sq.l .rk,.sq.l .fl{color:var(--sq-d)}.sq.d .rk,.sq.d .fl{color:var(--sq-l)}
@@ -183,9 +183,28 @@ select,input[type=text]{font:inherit;color:var(--fg);background:var(--surface2);
 .sheet{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative;overflow:hidden}
 .sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--grad)}
 .sheet .btns{display:flex;gap:10px}.sheet .btns .btn{flex:1}
+body{overflow-x:clip}
+@media (max-width:880px){select,input[type=text]{font-size:16px}}
+.board{border-color:var(--bd,var(--line))}
+[data-board="aurora"]{--bd:#3fd1a8}[data-board="magma"]{--bd:#e0683f}[data-board="cuarzo"]{--bd:#8a93ad}
+[data-board="solar"]{--sq-l:#f7e3a1;--sq-d:#c27a1c;--bd:#e8a23a}
+[data-pieces="classic"]{--wpf:#fbfaff;--wps:#241a55;--bpf:#2b2350;--bps:#7df5c8}
+[data-pieces="oro"]{--wpf:#ffe9a8;--wps:#6b4a00;--bpf:#2a1f0a;--bps:#ffd24d}
+[data-pieces="hielo"]{--wpf:#e6f7ff;--wps:#0b4a6b;--bpf:#12304a;--bps:#7fe0ff}
+[data-pieces="plasma"]{--wpf:#ffd6f5;--wps:#5a0a52;--bpf:#1a0a2e;--bps:#ff4de1}
+.mkh{display:flex;gap:6px;flex-wrap:wrap}
+.mkp{font:700 1.1rem var(--font-head);font-variant-numeric:tabular-nums}
+.up{color:var(--good)}.dn{color:var(--bad)}
+.dm{font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.dm.l{color:var(--muted)}.dm.m{color:var(--violet);border-color:var(--violet)}.dm.h{color:var(--good);border-color:var(--good)}.dm.x{color:var(--accent-fg);background:var(--accent);border-color:var(--accent)}
+.mt{display:block;height:4px;border-radius:4px;background:var(--line);overflow:hidden}.mt i{display:block;height:100%;background:var(--grad)}
+.swp{display:flex;gap:4px;font-size:1.5rem;padding:6px 10px;border-radius:8px;background:var(--sq-d);align-self:flex-start}.swp .ci{margin:0}
+.promo{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgba(5,4,12,.55);border-radius:14px}.promo>div{display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}.promo .btn{padding:6px 10px}.promo .ci{width:clamp(40px,10vw,64px);height:clamp(40px,10vw,64px);margin:0}
+#bd-bot{flex:none}
 @media (prefers-reduced-motion:reduce){.pc{transition:none}.net i,.sq.chk::before{animation:none}}
 </style>
 
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="pc-p" viewBox="0 0 45 45"><g style="fill:var(--pf);stroke:var(--ps);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round">
@@ -241,7 +260,7 @@ select,input[type=text]{font:inherit;color:var(--fg);background:var(--surface2);
       </div>
     </div>
   </header>
-  <p class="note"><b>
+  <p class="note"><b>Demo educativa:</b> el SOL, la wallet y el escrow son simulados (devnet ficticia). No hay dinero real ni se envía nada a la red.</p>
     <div class="grid">
     <section aria-label="Tablero">
       <div class="statusrow">
@@ -256,7 +275,7 @@ select,input[type=text]{font:inherit;color:var(--fg);background:var(--surface2);
         </div>
         <div class="fx" id="fx" aria-hidden="true"></div>
       </div>
-      <div class="pbar me" id="bar-bot"><span class="av" id="av-bot"></span><span class="nm" id="nm-bot"></span><span class="cap" id="cap-bot"></span><span class="df" id="df-bot"></span></div>
+      <div class="pbar me" id="bar-bot"><span class="av" id="av-bot"></span><span class="nm" id="nm-bot"></span><span class="badge" id="bd-bot" hidden></span><span class="cap" id="cap-bot"></span><span class="df" id="df-bot"></span></div>
       <div class="boardbar">
         <button id="resign" class="btn ghost" type="button" disabled>Rendirme</button>
         <span id="turn" class="muted"></span>
@@ -269,7 +288,7 @@ select,input[type=text]{font:inherit;color:var(--fg);background:var(--surface2);
         <button class="tab" role="tab" id="tab-reto" aria-selected="true" aria-controls="p-reto" type="button">Contra bot</button>
         <button class="tab" role="tab" id="tab-linea" aria-selected="false" aria-controls="p-linea" type="button">En línea</button>
         <button class="tab" role="tab" id="tab-torneo" aria-selected="false" aria-controls="p-torneo" type="button">Torneo</button>
-        <button class="tab" role="tab" id="tab-tienda" aria-selected="false" aria-controls="p-tienda" type="button">Tienda</button>
+        <button class="tab" role="tab" id="tab-tienda" aria-selected="false" aria-controls="p-tienda" type="button">Market</button>
         <button class="tab" role="tab" id="tab-wallet" aria-selected="false" aria-controls="p-wallet" type="button">Wallet</button>
       </div>
 
@@ -309,7 +328,7 @@ select,input[type=text]{font:inherit;color:var(--fg);background:var(--surface2);
         <h3>Mis partidas</h3>
         <ul class="steps" id="mine"></ul>
         <div id="online-result" class="result" hidden></div>
-        <p class="muted small" style="margin:0">Para probarlo hacen falta dos personas con acceso de Colaborador a esta página, cada una con su wallet simulada. No hay reloj y cada navegador confía en el otro. En producción, un servidor validaría cada jugada y un programa de escrow en Solana custodiaría el pozo.</p>
+        <p class="muted small" style="margin:0">Para probarlo hacen falta dos personas con su wallet simulada, usando el mismo backend (Firebase en config.js). En solitario, en un mismo navegador: abre el enlace con #prueba al final en dos pestañas nuevas (cada una tiene su propia wallet). No hay reloj y cada navegador confía en el otro. En producción, un servidor validaría cada jugada y un programa de escrow en Solana custodiaría el pozo.</p>
       </div>
 
       <div class="panel" id="p-torneo" role="tabpanel" aria-labelledby="tab-torneo" hidden>
@@ -331,8 +350,12 @@ select,input[type=text]{font:inherit;color:var(--fg);background:var(--surface2);
       </div>
 
       <div class="panel" id="p-tienda" role="tabpanel" aria-labelledby="tab-tienda" hidden>
-        <h2>Tienda de cosméticos</h2>
-        <p class="muted" style="margin:0">Se pagan en SOL simulado y solo cambian el aspecto. No se revenden ni se canjean por dinero.</p>
+        <h2>Market de cosméticos</h2>
+        <p class="muted small" style="margin:0">Compra y revende con SOL simulado. El precio sube con la demanda (compras, partidas y pulsos de mercado) y baja con las ventas. Al vender pagas una comisión de market del <b id="mk-fee"></b>%, y la oferta ya incluye el impacto de tu venta. Solo cambian el aspecto; no se canjean por dinero.</p>
+        <div class="row" style="align-items:flex-end">
+          <div class="field"><label for="mk-cat">Categoría</label><select id="mk-cat"><option value="all">Todas</option><option value="board">Tableros</option><option value="pieces">Temáticas de piezas</option><option value="badge">Insignias</option></select></div>
+          <button id="mk-pulse" class="btn ghost" type="button">Simular pulso de mercado</button>
+        </div>
         <div class="items" id="prizes"></div>
       </div>
 
@@ -372,12 +395,68 @@ select,input[type=text]{font:inherit;color:var(--fg);background:var(--surface2);
   </div>
 </main>
 
+<script src="config.js"></script>
+<script>
+/* Backend independiente de Claude: emula window.claude.use('db'|'user').
+   Sin MC_FIREBASE (config.js) usa un backend local (solo pestañas del mismo navegador);
+   con MC_FIREBASE usa Firestore y permite jugar entre dispositivos. */
+(function(){
+if(window.claude)return;
+var uid;try{uid=localStorage.getItem('mc-uid');if(!uid){uid='u'+Math.random().toString(36).slice(2,10);localStorage.setItem('mc-uid',uid);}}catch(e){uid='u'+Math.random().toString(36).slice(2,10);}
+var user={id:function(){return Promise.resolve(uid);},can:function(){return Promise.resolve(true);}};
+function clone(o){return o===undefined?undefined:JSON.parse(JSON.stringify(o));}
+function ld(src){return new Promise(function(ok,no){var t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=no;document.head.appendChild(t);});}
+function fsDb(cfg){
+  var B='https://www.gstatic.com/firebasejs/10.12.2/';
+  return ld(B+'firebase-app-compat.js').then(function(){return ld(B+'firebase-firestore-compat.js');}).then(function(){
+    var f=firebase.firestore(firebase.initializeApp(cfg));
+    function q(r){return {orderBy:function(a,b){return q(r.orderBy(a,b));},limit:function(n){return q(r.limit(n));},onSnapshot:function(a,b){return r.onSnapshot(a,b);}};}
+    function d(r){return {id:r.id,path:r.path,get:function(){return r.get();},set:function(x){return r.set(x);},update:function(x){return r.update(x);},'delete':function(){return r['delete']();},
+      acquire:function(o){var L=f.collection('leases').doc(r.id),now=Date.now();
+        return f.runTransaction(function(t){return t.get(L).then(function(s){var v=s.exists?s.data():null;
+          if(v&&v.exp>now&&v.holder!==o.holder)return {acquired:false};
+          t.set(L,{holder:o.holder,exp:now+Math.min(600000,Math.max(1000,o.ttlMs||30000))});return {acquired:true,holder:o.holder};});});}};}
+    function c(n){var r=f.collection(n),o=q(r);o.doc=function(i){return d(i?r.doc(i):r.doc());};return o;}
+    window.MC_MODE='firebase';return {collection:c,doc:function(p){return d(f.doc(p));}};
+  });
+}
+function localDb(){
+  var K='mc-local-db',subs=[],bc;try{bc=new BroadcastChannel('mc-db');}catch(e){}
+  function rd(){try{return JSON.parse(localStorage.getItem(K))||{};}catch(e){return {};}}
+  function tick(){subs.slice().forEach(function(f){f();});}
+  function wr(m){try{localStorage.setItem(K,JSON.stringify(m));}catch(e){}setTimeout(tick,0);if(bc)bc.postMessage(1);}
+  window.addEventListener('storage',function(e){if(e.key===K)tick();});
+  if(bc)bc.onmessage=tick;
+  function snap(p,m){var v=m[p];return {id:p.split('/').pop(),exists:v!==undefined,data:function(){return clone(v);}};}
+  function d(p){return {id:p.split('/').pop(),path:p,
+    get:function(){return Promise.resolve(snap(p,rd()));},
+    set:function(x){var m=rd();m[p]=clone(x);wr(m);return Promise.resolve();},
+    update:function(x){var m=rd();if(!m[p])return Promise.reject({code:'invalid_argument'});m[p]=Object.assign(m[p],clone(x));wr(m);return Promise.resolve();},
+    'delete':function(){var m=rd();delete m[p];wr(m);return Promise.resolve();},
+    acquire:function(o){var m=rd(),k='lease:'+p,v=m[k],now=Date.now();if(v&&v.exp>now&&v.holder!==o.holder)return Promise.resolve({acquired:false});m[k]={holder:o.holder,exp:now+Math.min(600000,Math.max(1000,o.ttlMs||30000))};wr(m);return Promise.resolve({acquired:true,holder:o.holder});}};}
+  function q(n,f,dir,lim){return {
+    orderBy:function(a,b){return q(n,a,b||'asc',lim);},limit:function(x){return q(n,f,dir,x);},
+    onSnapshot:function(next){var run=function(){var m=rd(),ds=Object.keys(m).filter(function(k){return k.indexOf(n+'/')===0&&k.split('/').length===2;}).map(function(k){return snap(k,m);});
+        if(f)ds.sort(function(a,b){var x=a.data()[f],y=b.data()[f];return (x<y?-1:x>y?1:0)*(dir==='desc'?-1:1);});
+        if(lim)ds=ds.slice(0,lim);next({docs:ds,size:ds.length,empty:!ds.length});};
+      subs.push(run);setTimeout(run,0);return function(){subs=subs.filter(function(x){return x!==run;});};},
+    doc:function(i){return d(n+'/'+(i||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,8))));}};}
+  window.MC_MODE='local';return {collection:function(n){return q(n);},doc:d};
+}
+var P=(window.MC_FIREBASE&&window.MC_FIREBASE.projectId)?fsDb(window.MC_FIREBASE).catch(function(){return null;}):Promise.resolve(localDb());
+window.claude={use:function(n){return n==='user'?Promise.resolve(user):n==='db'?P:Promise.resolve(null);}};
+})();
+</script>
 <script>
 (function(){
-var KEY='moneychess-demo-v3';
-function fresh(){return {lam:0,addr:'',ledger:[],owned:{neon:true},board:'neon',badge:false,house:0,w:0,l:0,d:0,nick:'',settled:{}};}
+if(typeof Chess==='undefined'){var st0=document.getElementById('status');if(st0)st0.textContent='No se pudo cargar chess.js. Revisa tu conexión y recarga.';return;}
+var TEST=location.hash==='#prueba',TAB='';
+if(TEST){try{TAB=sessionStorage.getItem('mc-tab');if(!TAB){TAB=Math.random().toString(36).slice(2,6);sessionStorage.setItem('mc-tab',TAB);}}catch(e){TAB='x';}}
+var KEY='moneychess-demo-v3'+(TEST?'-p'+TAB:'');
+function fresh(){return {lam:0,addr:'',ledger:[],owned:{neon:true,classic:true},board:'neon',pieces:'classic',badge:'',house:0,w:0,l:0,d:0,nick:'',settled:{},paid:{},mk:null};}
 var S=fresh();
 try{var raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw));}catch(e){}
+if(S.badge===true)S.badge='gambito';if(!S.badge)S.badge='';S.owned=S.owned||{};S.owned.neon=true;S.owned.classic=true;S.pieces=S.pieces||'classic';S.paid=S.paid||{};S.settled=S.settled||{};if(!Array.isArray(S.ledger))S.ledger=[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 var $=function(id){return document.getElementById(id);};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -402,6 +481,7 @@ function ready(total){
   return true;
 }
 function sign(title,rows){
+  if(document.querySelector('.sheet-bg'))return Promise.resolve(false);
   return new Promise(function(res){
     var bg=document.createElement('div');bg.className='sheet-bg';
     var sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label','Firmar transacción');
@@ -415,8 +495,8 @@ function sign(title,rows){
     no.type='button';no.className='btn ghost';no.textContent='Rechazar';ok.type='button';ok.className='btn';ok.textContent='Aprobar';
     bt.appendChild(no);bt.appendChild(ok);sh.appendChild(bt);
     var n=document.createElement('p');n.className='muted small';n.style.margin='0';n.textContent='Simulación: no se envía nada a la red.';sh.appendChild(n);
-    bg.appendChild(sh);document.body.appendChild(bg);
-    var done=function(v){document.removeEventListener('keydown',key);bg.remove();res(v);};
+    bg.appendChild(sh);document.body.appendChild(bg);var wr=document.querySelector('.wrap'),prev=document.activeElement;wr.inert=true;
+    var done=function(v){document.removeEventListener('keydown',key);bg.remove();wr.inert=false;if(prev&&prev.focus)prev.focus();res(v);};
     var key=function(e){if(e.key==='Escape')done(false);};
     document.addEventListener('keydown',key);
     no.addEventListener('click',function(){done(false);});ok.addEventListener('click',function(){done(true);});
@@ -429,33 +509,97 @@ function pay(title,amount,ok){
   if(!ready(total))return;
   sign(title,[['Desde',short(S.addr)],['Programa','moneychess_escrow (simulado)'],['Red','Solana devnet (simulada)'],['Monto',sol(amount)+' SOL'],['Comisión de red',sol(NETFEE)+' SOL'],['Total',sol(total)+' SOL']]).then(function(y){
     if(!y){msg('Transacción rechazada. No se movió nada.');return;}
-    post(title+' (incluye comisión de red)',-total);ok();
+    if(S.lam<total){msg('Saldo insuficiente.');return;}post(title+' (incluye comisión de red)',-total);ok();
   });
 }
 
-/* ---------- Tienda ---------- */
-var PRIZES=[
-  {id:'aurora',name:'Tablero aurora',cost:30000000,kind:'board'},
-  {id:'magma',name:'Tablero magma',cost:30000000,kind:'board'},
-  {id:'cuarzo',name:'Tablero cuarzo',cost:30000000,kind:'board'},
-  {id:'gambito',name:'Insignia Gambito',cost:15000000,kind:'badge'}
+/* ---------- Market ---------- */
+var MARKET_FEE=0.02,DK=1.1,DMIN=.5,DMAX=3,PMIN=.4,PMAX=3.5;
+var CAT={board:'Tablero',badge:'Insignia',pieces:'Piezas'};
+var ITEMS=[
+ {id:'neon',cat:'board',name:'Tablero neón',free:1},
+ {id:'aurora',cat:'board',name:'Tablero aurora',base:30000000},
+ {id:'magma',cat:'board',name:'Tablero magma',base:30000000},
+ {id:'cuarzo',cat:'board',name:'Tablero cuarzo',base:30000000},
+ {id:'solar',cat:'board',name:'Tablero solar',base:35000000},
+ {id:'classic',cat:'pieces',name:'Piezas clásicas',free:1},
+ {id:'oro',cat:'pieces',name:'Piezas oro',base:60000000},
+ {id:'hielo',cat:'pieces',name:'Piezas hielo',base:50000000},
+ {id:'plasma',cat:'pieces',name:'Piezas plasma',base:55000000},
+ {id:'gambito',cat:'badge',name:'Insignia Gambito',label:'Gambito',base:15000000},
+ {id:'rey',cat:'badge',name:'Insignia Rey',label:'Rey',base:40000000},
+ {id:'rayo',cat:'badge',name:'Insignia Blitz',label:'Blitz',base:20000000}
 ];
+function ITEM(id){return ITEMS.filter(function(i){return i.id===id;})[0];}
+function cl(v,a,b){return Math.min(b,Math.max(a,v));}
+function MK(){
+  var m=S.mk;if(!m||typeof m!=='object'||!m.d)m=S.mk={d:{},c:{}};
+  m.c=m.c||{};['board','badge','pieces'].forEach(function(k){if(typeof m.c[k]!=='number')m.c[k]=0;});
+  ITEMS.forEach(function(i){if(!i.free&&typeof m.d[i.id]!=='number')m.d[i.id]=1;});return m;}
+/* precio = base x demanda x (1 + ajuste de categoría), con piso 0.4x y techo 3.5x */
+function px(it,d,c){return Math.round(cl(it.base*d*(1+c),it.base*PMIN,it.base*PMAX)/1000)*1000;}
+function price(id){var it=ITEM(id),m=MK();return px(it,m.d[id],m.c[it.cat]);}
+/* oferta de venta: precio tras absorber tu venta (evita ganar comprando y vendiendo al instante) */
+function quote(id,dir){var it=ITEM(id),m=MK();return dir==='sell'?px(it,cl(m.d[id]/DK,DMIN,DMAX),cl(m.c[it.cat]-.02,-.2,.3)):price(id);}
+function mkTrade(id,dir){var it=ITEM(id),m=MK();m.d[id]=cl(dir==='buy'?m.d[id]*DK:m.d[id]/DK,DMIN,DMAX);m.c[it.cat]=cl(m.c[it.cat]+(dir==='buy'?.02:-.02),-.2,.3);}
+function mkActivity(win){var m=MK(),pool=ITEMS.filter(function(i){return !i.free;});for(var n=0;n<2;n++){var it=pool[Math.floor(Math.random()*pool.length)];m.d[it.id]=cl(m.d[it.id]*(1+rand(.01,.03)*(win?2:1)),DMIN,DMAX);}save();}
+function mkPulse(manual){
+  var m=MK(),b={},u=0,dn=0;
+  ITEMS.forEach(function(i){if(i.free)return;b[i.id]=price(i.id);m.d[i.id]=cl(m.d[i.id]+(1-m.d[i.id])*.06+rand(-.07,.09),DMIN,DMAX);});
+  Object.keys(m.c).forEach(function(k){m.c[k]*=.9;});
+  ITEMS.forEach(function(i){if(i.free)return;var x=price(i.id);if(x>b[i.id])u++;else if(x<b[i.id])dn++;});
+  save();renderPrizes();if(manual)msg('Pulso de mercado: '+u+' ítems suben y '+dn+' bajan.');
+}
+function dm(d){return d<.9?{c:'l',t:'Baja'}:d<1.25?{c:'m',t:'Media'}:d<1.8?{c:'h',t:'Alta'}:{c:'x',t:'En auge'};}
+function bdLabel(){var it=ITEM(S.badge);return it&&it.label?it.label:'';}
+function equip(it){if(it.cat==='board')S.board=it.id;else if(it.cat==='pieces')S.pieces=it.id;else S.badge=it.id;}
+function eqd(i){return i.cat==='board'?S.board===i.id:i.cat==='pieces'?S.pieces===i.id:S.badge===i.id;}
 function renderPrizes(){
-  $('prizes').innerHTML=PRIZES.map(function(p){
-    var owned=!!S.owned[p.id];var sw=p.kind==='board'?'<div class="sw" data-board="'+p.id+'"></div>':'<div class="badge" style="align-self:flex-start">Gambito</div>';
-    var btn;
-    if(!owned){btn='<button class="btn" type="button" data-buy="'+p.id+'">Comprar · '+sol(p.cost)+' SOL</button>';}
-    else if(p.kind==='board'){btn=S.board===p.id?'<button class="btn ghost" type="button" disabled>En uso</button>':'<button class="btn ghost" type="button" data-use="'+p.id+'">Usar tablero</button>';}
-    else{btn='<button class="btn ghost" type="button" data-use="'+p.id+'">'+(S.badge?'Quitar insignia':'Mostrar insignia')+'</button>';}
-    return '<div class="item">'+sw+'<h3>'+p.name+'</h3>'+btn+'</div>';
-  }).join('')+(S.board!=='neon'?'<div class="item"><div class="sw"></div><h3>Tablero neón</h3><button class="btn ghost" type="button" data-use="neon">Usar tablero</button></div>':'');
+  var f=$('mk-cat').value;
+  $('prizes').innerHTML=ITEMS.filter(function(i){return f==='all'||i.cat===f;}).map(function(i){
+    var own=!!S.owned[i.id],on=eqd(i),top,pr='',btn='',sw;
+    sw=i.cat==='board'?'<div class="sw"'+(i.free?'':' data-board="'+i.id+'"')+'></div>':i.cat==='pieces'?'<div class="swp" data-pieces="'+i.id+'"><svg class="ci w" viewBox="0 0 45 45" aria-hidden="true"><use href="#pc-n"/></svg><svg class="ci b" viewBox="0 0 45 45" aria-hidden="true"><use href="#pc-n"/></svg></div>':'<div class="badge" style="align-self:flex-start">'+i.label+'</div>';
+    if(!i.free){
+      var pc=Math.round((price(i.id)/i.base-1)*100),d=MK().d[i.id],q=dm(d);
+      top='<div class="mkh"><span class="pill">'+CAT[i.cat]+'</span><span class="dm '+q.c+'">Demanda '+q.t+'</span></div>';
+      pr='<div class="mkp">'+sol(price(i.id))+' SOL</div><div class="small '+(pc>=0?'up':'dn')+'">'+(pc>0?'+':pc<0?'−':'')+Math.abs(pc)+'% vs base ('+sol(i.base)+')</div><span class="mt" aria-hidden="true"><i style="width:'+Math.round((d-DMIN)/(DMAX-DMIN)*100)+'%"></i></span>';
+    }else top='<div class="mkh"><span class="pill">'+CAT[i.cat]+'</span><span class="pill">Base</span></div>';
+    if(!own)btn='<button class="btn" type="button" data-buy="'+i.id+'">Comprar · '+sol(price(i.id))+' SOL</button>';
+    else{
+      btn=i.cat==='badge'?'<button class="btn ghost" type="button" data-use="'+i.id+'">'+(on?'Quitar insignia':'Mostrar insignia')+'</button>':(on?'<button class="btn ghost" type="button" disabled>En uso</button>':'<button class="btn ghost" type="button" data-use="'+i.id+'">Usar</button>');
+      if(!i.free){var qs=quote(i.id,'sell');btn+='<button class="btn ghost" type="button" data-sell="'+i.id+'">Vender · '+sol(qs-Math.floor(qs*MARKET_FEE))+' SOL</button>';}
+    }
+    return '<div class="item">'+top+sw+'<h3>'+i.name+'</h3>'+pr+btn+'</div>';
+  }).join('');
+}
+function buyItem(id){
+  var it=ITEM(id);if(!it||it.free||S.owned[id])return;
+  pay('Compra en Market: '+it.name,price(id),function(){
+    S.owned[id]=true;equip(it);mkTrade(id,'buy');save();renderAll();
+    msg('Compraste "'+it.name+'". Su demanda sube: ahora cuesta '+sol(price(id))+' SOL.');
+  });
+}
+function useItem(id){var it=ITEM(id);if(!it||!S.owned[id])return;if(it.cat==='badge')S.badge=S.badge===id?'':id;else equip(it);save();renderAll();}
+function sellItem(id){
+  var it=ITEM(id);if(!it||it.free||!S.owned[id])return;
+  if(!S.addr){msg('Conecta tu wallet simulada para operar en el Market.');showTab('wallet');return;}
+  var gross=quote(id,'sell'),fee=Math.floor(gross*MARKET_FEE),net=gross-fee-NETFEE;
+  sign('Venta en el Market: '+it.name,[['Ítem',it.name],['Oferta de mercado',sol(gross)+' SOL'],['Comisión de market, '+Math.round(MARKET_FEE*1000)/10+'%',sol(fee)+' SOL'],['Comisión de red',sol(NETFEE)+' SOL'],['Recibes',sol(net)+' SOL']]).then(function(y){
+    if(!y||!S.owned[id])return;
+    delete S.owned[id];
+    if(S.board===id)S.board='neon';if(S.pieces===id)S.pieces='classic';if(S.badge===id)S.badge='';
+    S.house+=fee;mkTrade(id,'sell');
+    post('Venta en Market: '+it.name+' (comisión '+sol(fee)+')',net);renderAll();
+    msg('Vendiste "'+it.name+'" por '+sol(net)+' SOL. Hay más oferta: ahora cuesta '+sol(price(id))+' SOL.');
+  });
 }
 $('p-tienda').addEventListener('click',function(e){
-  var t=e.target.closest('button');if(!t)return;
-  if(t.dataset.buy){var p=PRIZES.filter(function(x){return x.id===t.dataset.buy;})[0];
-    pay('Compra: '+p.name,p.cost,function(){S.owned[p.id]=true;if(p.kind==='board')S.board=p.id;else S.badge=true;save();renderAll();msg('Compraste "'+p.name+'".');});}
-  else if(t.dataset.use){if(t.dataset.use==='gambito'){S.badge=!S.badge;}else{S.board=t.dataset.use;}save();renderAll();}
+  var t=e.target.closest('button');if(!t||t.disabled)return;
+  if(t.dataset.buy)buyItem(t.dataset.buy);else if(t.dataset.sell)sellItem(t.dataset.sell);else if(t.dataset.use)useItem(t.dataset.use);
 });
+$('mk-cat').addEventListener('change',renderPrizes);
+$('mk-pulse').addEventListener('click',function(){mkPulse(true);});
+$('mk-fee').textContent=Math.round(MARKET_FEE*1000)/10;
 
 /* ---------- Bot ---------- */
 var VAL={p:100,n:320,b:330,r:500,q:900,k:0};
@@ -565,8 +709,8 @@ function sideInfo(color){
   return {cnt:cnt,m:m};
 }
 function fillBar(pos,color,name){
-  var me=sideInfo(color),op=sideInfo(color==='w'?'b':'w'),icons='';
-  ['q','r','b','n','p'].forEach(function(t){var miss=Math.max(0,INIT[t]-op.cnt[t]);for(var i=0;i<miss;i++)icons+='<svg class="ci '+(color==='w'?'b':'w')+'" viewBox="0 0 45 45" aria-hidden="true"><use href="#pc-'+t+'"/></svg>';});
+  var me=sideInfo(color),op=sideInfo(color==='w'?'b':'w'),icons='',cc={p:0,n:0,b:0,r:0,q:0};(G?G.game.history({verbose:true}):[]).forEach(function(m){if(m.captured&&m.color===color&&cc[m.captured]!==undefined)cc[m.captured]++;});
+  ['q','r','b','n','p'].forEach(function(t){var miss=cc[t];for(var i=0;i<miss;i++)icons+='<svg class="ci '+(color==='w'?'b':'w')+'" viewBox="0 0 45 45" aria-hidden="true"><use href="#pc-'+t+'"/></svg>';});
   $('av-'+pos).textContent=(name||'?').charAt(0).toUpperCase();
   $('nm-'+pos).textContent=name;
   $('cap-'+pos).innerHTML=icons;
@@ -598,9 +742,9 @@ function renderSquares(){
   var h='';
   for(var r=0;r<8;r++)for(var c=0;c<8;c++){
     var sq=sqName(c,r),f=FILES.indexOf(sq[0]),rk=+sq[1];
-    var p=g.get(sq),cls=['sq',((f+rk)%2===1)?'l':'d'];
+    var p=g.get(sq),cls=['sq',((f+rk)%2===1)?'d':'l'];
     if(G&&G.sel===sq)cls.push('sel');
-    if(targets.indexOf(sq)>-1)cls.push(p?'cap':'hint');
+    if(targets.indexOf(sq)>-1)cls.push(p?'cp':'hint');
     if(G&&G.last&&(G.last.from===sq||G.last.to===sq))cls.push('last');
     if(kingSq===sq)cls.push('chk');
     h+='<div class="'+cls.join(' ')+'">'+(c===0?'<i class="rk">'+rk+'</i>':'')+(r===7?'<i class="fl">'+sq[0]+'</i>':'')+'</div>';
@@ -624,7 +768,7 @@ function renderMoves(){
   $('mv').innerHTML=out||'<li><span class="e">Las jugadas aparecerán aquí.</span></li>';
   $('mv').scrollTop=$('mv').scrollHeight;
 }
-function renderBoard(){$('board').dataset.board=S.board;renderSquares();renderPieces();renderMoves();renderBars();}
+function renderBoard(){$('board').dataset.board=S.board;document.documentElement.dataset.pieces=S.pieces||'classic';renderSquares();renderPieces();renderMoves();renderBars();}
 function moveEl(el,sq){var p=sqPos(sq);el.style.setProperty('--c',p.c);el.style.setProperty('--r',p.r);el.style.zIndex=4;}
 function animateMove(mv,cb){
   if(reduce||!pieceEls[mv.from]){renderBoard();if(cb)cb();return;}
@@ -639,7 +783,7 @@ function animateMove(mv,cb){
   setTimeout(function(){if(!G)return;G.anim=false;renderBoard();if(cb)cb();updateControls();},300);
 }
 function canMove(){
-  if(!G||G.over||G.busy||G.anim||G.waiting)return false;
+  if(!G||G.over||G.busy||G.anim||G.waiting||G.promo)return false;
   return G.game.turn()===G.myColor;
 }
 function updateControls(){
@@ -696,8 +840,28 @@ function endDrag(e){
 board.addEventListener('pointerup',endDrag);
 board.addEventListener('pointercancel',endDrag);
 
-function doMove(from,to,dropped){
-  var mv=G.game.move({from:from,to:to,promotion:'q'});if(!mv)return;
+function askPromo(color){
+  return new Promise(function(res){
+    var el=document.createElement('div'),box=document.createElement('div');el.className='promo';
+    box.setAttribute('role','dialog');box.setAttribute('aria-label','Elige la pieza de promoción');
+    var kd=function(e){if(e.key==='Escape')fin(null);};
+    var fin=function(v){document.removeEventListener('keydown',kd);el.remove();res(v);};
+    [['q','Dama'],['r','Torre'],['b','Alfil'],['n','Caballo']].forEach(function(t){
+      var b=document.createElement('button');b.type='button';b.className='btn ghost';b.setAttribute('aria-label',t[1]);
+      b.innerHTML='<svg class="ci '+color+'" viewBox="0 0 45 45" aria-hidden="true"><use href="#pc-'+t[0]+'"/></svg>';
+      b.addEventListener('click',function(){fin(t[0]);});box.appendChild(b);
+    });
+    el.appendChild(box);el.addEventListener('pointerdown',function(e){if(e.target===el)fin(null);});
+    document.addEventListener('keydown',kd);$('stage').appendChild(el);box.firstChild.focus();
+  });
+}
+function doMove(from,to,dropped,promo){
+  var g0=G,pm=!promo&&G.moves.filter(function(m){return m.from===from&&m.to===to&&m.promotion;})[0];
+  if(pm){G.promo=true;askPromo(G.myColor).then(function(p){
+    if(G!==g0)return;G.promo=false;if(G.over)return;
+    if(p)doMove(from,to,dropped,p);else{G.sel=null;G.moves=[];renderSquares();}
+  });return;}
+  var mv=G.game.move({from:from,to:to,promotion:promo||'q'});if(!mv)return;
   G.hist.push(mv.san);G.last={from:from,to:to};G.sel=null;G.moves=[];
   var next=function(){
     if(G.mode==='online')pushOnlineMove(mv);else afterBot();
@@ -713,7 +877,7 @@ $('resign').addEventListener('click',function(){
 /* ---------- Partidas contra bot ---------- */
 function endGame(result,reason){
   if(!G||G.over)return;G.over=true;G.sel=null;G.moves=[];renderSquares();
-  if(result==='win')S.w++;else if(result==='loss')S.l++;else S.d++;save();
+  if(result==='win')S.w++;else if(result==='loss')S.l++;else S.d++;save();mkActivity(result==='win');
   var cb=G.onEnd;fxEnd(result,reason);updateControls();if(cb)cb(result,reason);renderWallet();
 }
 function afterBot(){
@@ -726,9 +890,9 @@ function afterBot(){
   if(g.turn()==='b'){botTurn();}else msg('Tu turno.');
 }
 function botTurn(){
-  G.busy=true;updateControls();msg('El rival está pensando…');
+  var g0=G;G.busy=true;updateControls();msg('El rival está pensando…');
   setTimeout(function(){
-    if(!G||G.over)return;
+    if(!G||G!==g0||G.over)return;
     var m=chooseMove(G.game,G.level),mv=G.game.move(m.san);
     G.hist.push(mv.san);G.last={from:mv.from,to:mv.to};G.busy=false;
     animateMove(mv,function(){afterBot();updateControls();});
@@ -819,21 +983,22 @@ function previewO(){
 $('ostake').addEventListener('change',previewO);
 $('nick').addEventListener('change',function(){S.nick=($('nick').value||'').trim().slice(0,16);save();renderBars();});
 
-function initOnline(){
-  if(!(window.claude&&window.claude.use)){onNote('El modo en línea no está disponible en esta vista. Abre la página publicada.');return;}
+function initOnline(n){
+  n=n||0;
+  if(!(window.claude&&window.claude.use)){if(n<40){onNote('Conectando…');setTimeout(function(){initOnline(n+1);},250);return;}onNote('El modo en línea no está disponible en esta vista. Abre la página publicada.');return;}
   Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(r){
     var db=r[0],user=r[1];
     if(!db){onNote('El modo en línea no está disponible en esta vista.');return;}
     return Promise.all([user?user.id():null,user?user.can('data.write'):null]).then(function(x){
-      online.db=db;online.me=x[0];
+      online.db=db;online.me=x[0]&&(TEST?x[0]+':'+TAB:x[0]);
       if(!online.me){onNote('Inicia sesión en claude.ai para jugar en línea.');return;}
       if(x[1]===false){online.canWrite=false;}
       onNote('Conectando con otros jugadores…');
       var timer=setTimeout(function(){onNote('Todavía no hay conexión; sigo intentando…');},10000);
       db.collection('games').orderBy('updatedAt','desc').limit(40).onSnapshot(function(snap){
         clearTimeout(timer);online.connected=true;online.ready=true;
-        online.games=snap.docs.map(function(d){return Object.assign({id:d.id},d.data());});
-        onNote(online.canWrite?'Conectado. Crea un reto abierto o acepta uno de la lista.':'Tienes acceso de solo lectura: hace falta permiso de Colaborador para jugar en línea.');
+        online.games=snap.docs.map(function(d){return Object.assign({id:d.id},d.data());});scanSettle();
+        onNote(online.canWrite?'Conectado'+(window.MC_MODE==='local'?' · backend local: solo pestañas de este navegador':'')+(TEST?' (modo prueba, pestaña '+TAB+')':'')+'. Crea un reto abierto o acepta uno de la lista.':'Tienes acceso de solo lectura: hace falta permiso de Colaborador para jugar en línea.');
         updateControls();syncOnline();
       },function(){clearTimeout(timer);online.ready=false;onNote('Se perdió la conexión con la demo en línea.');updateControls();});
     });
@@ -852,7 +1017,7 @@ function renderLobby(){
   var open=online.games.filter(function(g){return g.status==='open'&&g.host!==me&&now-g.updatedAt<12*3600e3;});
   open.forEach(function(g){lob.appendChild(li((g.hostName||'Jugador')+' · apuesta '+sol(g.stake)+' SOL',[{label:'Aceptar',disabled:a||!online.canWrite,fn:function(){joinGame(g.id);}}]));});
   if(!open.length)lob.appendChild(li('No hay retos abiertos de otras personas.',[]));
-  var my=online.games.filter(function(g){return (g.host===me||g.guest===me)&&g.status!=='done'&&now-g.updatedAt<12*3600e3;});
+  var my=online.games.filter(function(g){return (g.host===me||g.guest===me)&&g.status!=='done';});
   my.forEach(function(g){
     var opp=g.host===me?(g.guestName||''):(g.hostName||'');
     var txt=g.status==='open'?'Tu reto abierto · '+sol(g.stake)+' SOL':'Contra '+(opp||'rival')+' · '+sol(g.stake)+' SOL';
@@ -868,7 +1033,7 @@ function createOnline(){
   pay('Depósito en escrow: partida en línea',stake,function(){
     var db=online.db,id=db.collection('games').doc().id,now=Date.now();
     var d={status:'open',stake:stake,host:online.me,hostName:nick()||'Jugador',guest:null,guestName:'',moves:[],fen:new Chess().fen(),turn:'w',last:null,result:null,reason:'',createdAt:now,updatedAt:now};
-    db.doc('games/'+id).set(d).then(function(){
+    db.doc('games/'+id).set(d).then(function(){S.paid[id]=stake;save();
       $('online-result').hidden=true;startOnline(id,'w',Object.assign({id:id},d));
     }).catch(function(){post('Reembolso: no se pudo crear el reto',stake);msg('No se pudo crear el reto. Inténtalo de nuevo.');});
   });
@@ -885,7 +1050,8 @@ function joinGame(id){
       return ref.get().then(function(snap){
         var d=snap.data();
         if(!d||d.status!=='open'){refund('el reto ya no está abierto');msg('Ese reto ya no está abierto.');return;}
-        return ref.update({guest:online.me,guestName:nick()||'Jugador',status:'playing',updatedAt:Date.now()}).then(function(){
+        if(d.stake!==g.stake){refund('la apuesta del reto cambió');msg('La apuesta cambió; se reembolsó tu depósito.');return;}
+        S.paid[id]=g.stake;save();return ref.update({guest:online.me,guestName:nick()||'Jugador',status:'playing',updatedAt:Date.now()}).then(function(){
           $('online-result').hidden=true;
           startOnline(id,'b',Object.assign({id:id},d,{guest:online.me,guestName:nick()||'Jugador',status:'playing'}));
         });
@@ -895,8 +1061,8 @@ function joinGame(id){
 }
 function cancelOnline(id){
   var ref=online.db.doc('games/'+id);
-  ref.get().then(function(snap){
-    var d=snap.data();if(!d||d.status!=='open'||d.host!==online.me){msg('Ese reto ya no se puede cancelar.');return;}
+  ref.acquire({holder:online.me,ttlMs:5000}).then(function(l){if(!l.acquired){msg('Alguien se está uniendo a ese reto.');return null;}return ref.get();}).then(function(snap){
+    if(!snap)return;var d=snap.data();if(!d||d.status!=='open'||d.host!==online.me){msg('Ese reto ya no se puede cancelar.');return;}
     return ref.delete().then(function(){
       post('Reembolso del escrow: reto cancelado',d.stake);
       if(G&&G.gid===id){G=null;renderBoard();updateControls();msg('Reto cancelado.');}
@@ -957,17 +1123,30 @@ function resignOnline(){
   online.db.doc('games/'+G.gid).update({status:'done',result:G.myColor==='w'?'b':'w',reason:'rendición',updatedAt:Date.now()})
     .catch(function(){msg('No se pudo registrar la rendición.');});
 }
+function settleOnline(d,my){
+  if(S.settled[d.id])return false;
+  var stk=S.paid[d.id]||d.stake;if(!stk)return false;
+  S.settled[d.id]=1;var draw=d.result==='d',win=d.result===my,pot=stk*2,fee=Math.floor(pot*0.02);
+  if(draw){S.d++;post('Reembolso del escrow por tablas (en línea)',stk);}
+  else if(win){S.w++;S.house+=fee;post('Pago del escrow (pozo '+sol(pot)+' menos comisión 2%)',pot-fee);}
+  else S.l++;
+  mkActivity(win);save();return true;
+}
+function scanSettle(){
+  if(!S.addr||!online.me)return;var n=0;
+  online.games.forEach(function(g){
+    if(g.status==='done'&&(g.host===online.me||g.guest===online.me)&&(g.updatedAt||0)>=(S.since||0)&&!(G&&G.gid===g.id&&!G.over)){
+      if(settleOnline(g,g.host===online.me?'w':'b'))n++;}
+  });
+  if(n)msg('Se liquidaron '+n+' partida(s) en línea ya terminadas.');
+}
 function endOnline(d){
+  if(['jaque mate','rendición','rey ahogado','tablas'].indexOf(d.reason)<0)d=Object.assign({},d,{reason:'rendición'});
   G.over=true;G.sel=null;G.moves=[];renderSquares();
   var win=d.result===G.myColor,draw=d.result==='d',gid=G.gid,html;
+  d=Object.assign({},d,{id:gid,stake:S.paid[gid]||d.stake});
   var pot=d.stake*2,fee=Math.floor(pot*0.02),pay2=pot-fee;
-  if(!S.settled[gid]){
-    S.settled[gid]=1;
-    if(draw){S.d++;post('Reembolso del escrow por tablas (en línea)',d.stake);}
-    else if(win){S.w++;S.house+=fee;post('Pago del escrow (pozo '+sol(pot)+' menos comisión 2%)',pay2);}
-    else{S.l++;}
-    save();
-  }
+  settleOnline(d,G.myColor);
   if(draw)html='<strong>Tablas.</strong> Se devuelve tu depósito y no se cobra comisión.';
   else if(win)html='<strong>Ganaste por '+d.reason+'.</strong> Pozo '+sol(pot)+' SOL, comisión de la plataforma '+sol(fee)+', recibes '+sol(pay2)+' SOL.';
   else html='<strong>Perdiste por '+d.reason+'.</strong> Tu depósito de '+sol(d.stake)+' SOL pasa a tu rival, que recibe '+sol(pay2)+' tras la comisión de '+sol(fee)+'.';
@@ -1032,7 +1211,7 @@ function renderWallet(){
   $('haddr').textContent=short(S.addr);$('w-addr').textContent=S.addr;
   $('nick').placeholder=on?short(S.addr):'Tu apodo';
   $('s-rec').textContent=S.w+'-'+S.l+'-'+S.d;$('s-house').textContent=sol(S.house);
-  $('badge').hidden=!S.badge;
+  var bl=bdLabel();$('badge').hidden=!bl;$('badge').textContent=bl;$('bd-bot').hidden=!bl;$('bd-bot').textContent=bl;
   var lg=$('ledger');lg.innerHTML='';
   if(!S.ledger.length){var e=document.createElement('li');e.innerHTML='<span class="muted">—</span><span class="lb">Sin movimientos todavía</span><span></span>';lg.appendChild(e);}
   S.ledger.forEach(function(x){
@@ -1051,13 +1230,17 @@ var TABS=['reto','linea','torneo','tienda','wallet'];
 function showTab(id){TABS.forEach(function(t){var on=t===id;$('tab-'+t).setAttribute('aria-selected',on);$('p-'+t).hidden=!on;});}
 TABS.forEach(function(t){$('tab-'+t).addEventListener('click',function(){showTab(t);});});
 
+var rstT=0;
 $('reset').addEventListener('click',function(){
-  S=fresh();G=null;T=null;save();$('reto-result').hidden=true;$('t-result').hidden=true;$('online-result').hidden=true;$('w-result').hidden=true;
+  var rb=$('reset');
+  if(!rstT){rb.textContent='¿Seguro? Pulsa de nuevo para borrar todo';rstT=setTimeout(function(){rstT=0;rb.textContent='Reiniciar demo';},4000);return;}
+  clearTimeout(rstT);rstT=0;rb.textContent='Reiniciar demo';
+  S=fresh();S.since=Date.now();G=null;T=null;drag=null;save();$('reto-result').hidden=true;$('t-result').hidden=true;$('online-result').hidden=true;$('w-result').hidden=true;
   $('nick').value='';msg('Demo reiniciada. Conecta tu wallet y elige un modo de juego.');renderAll();
 });
 
 $('nick').value=S.nick||'';
-renderAll();initOnline();
+renderAll();initOnline();setInterval(function(){mkPulse(false);},45000);
 if(S.addr)msg('Elige un modo de juego para empezar.');
 })();
 </script>
