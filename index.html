@@ -10,7 +10,7 @@
   --font-head:"Space Grotesk",system-ui,sans-serif;
   --font-body:"Inter",system-ui,sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --bg:#0a0912; --glow-a:rgba(153,69,255,.22); --glow-b:rgba(20,241,149,.09);
+  --bg:#0a0912;
   --surface:#131022; --surface2:#1b1733; --fg:#ece9fb; --muted:#9d99bd; --line:#2b2650;
   --accent:#14f195; --accent-fg:#03140d; --accent-soft:rgba(20,241,149,.12);
   --violet:#b085ff; --violet-soft:rgba(166,107,255,.16);
@@ -22,7 +22,7 @@
 }
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
-    --bg:#f3f1fb; --glow-a:rgba(153,69,255,.13); --glow-b:rgba(20,241,149,.13);
+    --bg:#f3f1fb;
     --surface:#ffffff; --surface2:#f1edfc; --fg:#1a1533; --muted:#5d5880; --line:#d8d1ee;
     --accent:#0b7f54; --accent-fg:#ffffff; --accent-soft:rgba(11,127,84,.1);
     --violet:#6a2bd0; --violet-soft:rgba(106,43,208,.1);
@@ -32,7 +32,7 @@
   }
 }
 :root[data-theme="light"]{
-  --bg:#f3f1fb; --glow-a:rgba(153,69,255,.13); --glow-b:rgba(20,241,149,.13);
+  --bg:#f3f1fb;
   --surface:#ffffff; --surface2:#f1edfc; --fg:#1a1533; --muted:#5d5880; --line:#d8d1ee;
   --accent:#0b7f54; --accent-fg:#ffffff; --accent-soft:rgba(11,127,84,.1);
   --violet:#6a2bd0; --violet-soft:rgba(106,43,208,.1);
@@ -46,7 +46,6 @@
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--font-body);
-  background-image:radial-gradient(60rem 30rem at 88% -8%,var(--glow-a),transparent 62%),radial-gradient(44rem 26rem at -8% 6%,var(--glow-b),transparent 60%);background-repeat:no-repeat;
   padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 h1,h2,h3{font-family:var(--font-head);margin:0;text-wrap:balance}
@@ -60,13 +59,12 @@ h3{font-size:.92rem}
 /* Cabecera */
 .top{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px}
-.mark{width:42px;height:42px;flex:none;border-radius:12px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 24px rgba(153,69,255,.35)}
+.mark{width:42px;height:42px;flex:none;border-radius:12px;background:var(--violet);display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .mark svg{width:30px;height:30px;--pf:#ffffff;--ps:#1a1533}
 .sub{margin:2px 0 0;color:var(--muted);font-size:.85rem}
 .right{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .net{display:inline-flex;align-items:center;gap:7px;font:600 .74rem var(--font-mono);color:var(--violet);background:var(--violet-soft);padding:5px 11px;border-radius:999px;letter-spacing:.02em}
-.net i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
+.net i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .wchip{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 12px}
 .wchip .addr{font:600 .8rem var(--font-mono);color:var(--muted)}
 .wchip .balbox{display:flex;align-items:baseline;gap:5px;background:var(--surface2);border-radius:999px;padding:4px 12px;font-variant-numeric:tabular-nums}
@@ -85,7 +83,7 @@ h3{font-size:.92rem}
 /* Barras de jugador */
 .pbar{display:flex;align-items:center;gap:10px;padding:6px 2px;min-height:44px}
 .av{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font:700 .85rem var(--font-head);background:var(--violet-soft);color:var(--violet)}
-.pbar.me .av{background:var(--grad);color:#0a0912}
+.pbar.me .av{background:var(--accent);color:var(--accent-fg)}
 .nm{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cap{display:flex;align-items:center;padding-left:.35em;min-height:1.2em;font-size:1.05rem}
 .ci{width:1.15em;height:1.15em;margin-left:-.4em;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
@@ -132,7 +130,6 @@ h3{font-size:.92rem}
 
 /* Panel lateral */
 .side{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;min-width:0;overflow:hidden}
-.side::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--grad)}
 .tabs{display:flex;overflow-x:auto;gap:4px;padding:10px 10px 0;border-bottom:1px solid var(--line)}
 .tab{flex:1 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;font:600 .9rem var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0}
 .tab:hover{color:var(--fg)}
@@ -144,7 +141,7 @@ h3{font-size:.92rem}
 .field label{font-size:.8rem;color:var(--muted)}
 select,input[type=text]{font:inherit;color:var(--fg);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
 .btn{font:600 .92rem var(--font-body);border-radius:10px;padding:10px 16px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);cursor:pointer;transition:box-shadow .15s,filter .15s}
-.btn:hover:not(:disabled){box-shadow:0 0 0 3px var(--accent-soft),0 6px 22px rgba(153,69,255,.35)}
+.btn:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
 .btn.sm{padding:6px 12px;font-size:.84rem}
 .btn:disabled{opacity:.42;cursor:not-allowed}
@@ -180,8 +177,7 @@ select,input[type=text]{font:inherit;color:var(--fg);background:var(--surface2);
 
 /* Hoja de firma de transacción */
 .sheet-bg{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(5,4,12,.66);backdrop-filter:blur(3px)}
-.sheet{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative;overflow:hidden}
-.sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--grad)}
+.sheet{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,.4);position:relative;overflow:hidden}
 .sheet .btns{display:flex;gap:10px}.sheet .btns .btn{flex:1}
 body{overflow-x:clip}
 @media (max-width:880px){select,input[type=text]{font-size:16px}}
@@ -197,11 +193,17 @@ body{overflow-x:clip}
 .up{color:var(--good)}.dn{color:var(--bad)}
 .dm{font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .dm.l{color:var(--muted)}.dm.m{color:var(--violet);border-color:var(--violet)}.dm.h{color:var(--good);border-color:var(--good)}.dm.x{color:var(--accent-fg);background:var(--accent);border-color:var(--accent)}
-.mt{display:block;height:4px;border-radius:4px;background:var(--line);overflow:hidden}.mt i{display:block;height:100%;background:var(--grad)}
+.mt{display:block;height:4px;border-radius:4px;background:var(--line);overflow:hidden}.mt i{display:block;height:100%;background:var(--accent)}
 .swp{display:flex;gap:4px;font-size:1.5rem;padding:6px 10px;border-radius:8px;background:var(--sq-d);align-self:flex-start}.swp .ci{margin:0}
 .promo{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgba(5,4,12,.55);border-radius:14px}.promo>div{display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}.promo .btn{padding:6px 10px}.promo .ci{width:clamp(40px,10vw,64px);height:clamp(40px,10vw,64px);margin:0}
 #bd-bot{flex:none}
-@media (prefers-reduced-motion:reduce){.pc{transition:none}.net i,.sq.chk::before{animation:none}}
+.diag{border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:8px 12px;font-size:.85rem}
+.diag summary{cursor:pointer;font-weight:600}
+.diag summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.diag-out{margin:8px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 12px;font:.78rem var(--font-mono)}
+.diag-out dt{color:var(--muted)}.diag-out dd{margin:0;overflow-wrap:anywhere}
+.diag-why{margin:8px 0 0;font-size:.84rem}
+@media (prefers-reduced-motion:reduce){.pc{transition:none}.sq.chk::before{animation:none}}
 </style>
 
 </head><body>
@@ -328,6 +330,7 @@ body{overflow-x:clip}
         <h3>Mis partidas</h3>
         <ul class="steps" id="mine"></ul>
         <div id="online-result" class="result" hidden></div>
+        <details id="diag" class="diag"><summary>Diagnóstico de conexión</summary><div id="diag-body"></div></details>
         <p class="muted small" style="margin:0">Para probarlo hacen falta dos personas con su wallet simulada, usando el mismo backend (Firebase en config.js). En solitario, en un mismo navegador: abre el enlace con #prueba al final en dos pestañas nuevas (cada una tiene su propia wallet). No hay reloj y cada navegador confía en el otro. En producción, un servidor validaría cada jugada y un programa de escrow en Solana custodiaría el pozo.</p>
       </div>
 
@@ -395,7 +398,36 @@ body{overflow-x:clip}
   </div>
 </main>
 
-<script src="config.js"></script>
+<script>
+/* Identidad de pestaña en #prueba: un id por carga, coordinado con BroadcastChannel.
+   Una pestaña duplicada hereda sessionStorage (mismo id); al cargar pregunta si otra pestaña viva ya lo usa y, si es así, elige otro. */
+(function(){
+window.MC_TAB='';window.MC_TABREADY=Promise.resolve();
+if(location.hash!=='#prueba')return;
+function nid(){return Math.random().toString(36).slice(2,6);}
+function keep(t){try{sessionStorage.setItem('mc-tab',t);}catch(e){}}
+var tab;try{tab=sessionStorage.getItem('mc-tab');}catch(e){}
+if(!tab)tab=nid();
+var bc=null;try{bc=new BroadcastChannel('mc-tab-claim');}catch(e){}
+if(!bc){window.MC_TAB=tab;keep(tab);return;}
+var token=Math.random().toString(36).slice(2);
+bc.addEventListener('message',function(e){var m=e.data||{};
+  if(m.t==='claim'&&window.MC_TAB&&m.tab===window.MC_TAB&&m.token!==token)bc.postMessage({t:'used',tab:m.tab,to:m.token});});
+window.MC_TABREADY=new Promise(function(ok){
+  var tries=0;
+  function attempt(){
+    var t=tries===0?tab:nid(),dup=false;tries++;
+    var h=function(e){var m=e.data||{};if(m.t==='used'&&m.to===token&&m.tab===t)dup=true;};
+    bc.addEventListener('message',h);bc.postMessage({t:'claim',tab:t,token:token});
+    setTimeout(function(){bc.removeEventListener('message',h);
+      if(dup&&tries<6){attempt();return;}
+      window.MC_TAB=t;keep(t);ok();},200);
+  }
+  attempt();
+});
+})();
+</script>
+<script src="config.js" onerror="window.MC_CFG_ERR=true"></script>
 <script>
 /* Backend independiente de Claude: emula window.claude.use('db'|'user').
    Sin MC_FIREBASE (config.js) usa un backend local (solo pestañas del mismo navegador);
@@ -405,7 +437,7 @@ if(window.claude)return;
 var uid;try{uid=localStorage.getItem('mc-uid');if(!uid){uid='u'+Math.random().toString(36).slice(2,10);localStorage.setItem('mc-uid',uid);}}catch(e){uid='u'+Math.random().toString(36).slice(2,10);}
 var user={id:function(){return Promise.resolve(uid);},can:function(){return Promise.resolve(true);}};
 function clone(o){return o===undefined?undefined:JSON.parse(JSON.stringify(o));}
-function ld(src){return new Promise(function(ok,no){var t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=no;document.head.appendChild(t);});}
+function ld(src){return new Promise(function(ok,no){var t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=function(){no(new Error('no se pudo descargar '+src+' (sin conexión o bloqueado)'));};document.head.appendChild(t);});}
 function fsDb(cfg){
   var B='https://www.gstatic.com/firebasejs/10.12.2/';
   return ld(B+'firebase-app-compat.js').then(function(){return ld(B+'firebase-firestore-compat.js');}).then(function(){
@@ -443,15 +475,19 @@ function localDb(){
     doc:function(i){return d(n+'/'+(i||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,8))));}};}
   window.MC_MODE='local';return {collection:function(n){return q(n);},doc:d};
 }
-var P=(window.MC_FIREBASE&&window.MC_FIREBASE.projectId)?fsDb(window.MC_FIREBASE).catch(function(){return null;}):Promise.resolve(localDb());
+var cfg=window.MC_FIREBASE,P;
+if(cfg&&!cfg.projectId){window.MC_MODE='error';window.MC_ERR='config.js define MC_FIREBASE sin projectId.';P=Promise.resolve(null);}
+else if(cfg)P=fsDb(cfg).catch(function(e){window.MC_MODE='error';window.MC_ERR='Firebase no cargó: '+(e&&e.message||e);return null;});
+else P=Promise.resolve(localDb());
 window.claude={use:function(n){return n==='user'?Promise.resolve(user):n==='db'?P:Promise.resolve(null);}};
 })();
 </script>
 <script>
 (function(){
+(window.MC_TABREADY||Promise.resolve()).then(function(){
 if(typeof Chess==='undefined'){var st0=document.getElementById('status');if(st0)st0.textContent='No se pudo cargar chess.js. Revisa tu conexión y recarga.';return;}
-var TEST=location.hash==='#prueba',TAB='';
-if(TEST){try{TAB=sessionStorage.getItem('mc-tab');if(!TAB){TAB=Math.random().toString(36).slice(2,6);sessionStorage.setItem('mc-tab',TAB);}}catch(e){TAB='x';}}
+var TEST=location.hash==='#prueba',TAB=TEST?(window.MC_TAB||'x'):'';
+window.addEventListener('hashchange',function(){if((location.hash==='#prueba')!==TEST)location.reload();});
 var KEY='moneychess-demo-v3'+(TEST?'-p'+TAB:'');
 function fresh(){return {lam:0,addr:'',ledger:[],owned:{neon:true,classic:true},board:'neon',pieces:'classic',badge:'',house:0,w:0,l:0,d:0,nick:'',settled:{},paid:{},mk:null};}
 var S=fresh();
@@ -973,9 +1009,53 @@ $('go-torneo').addEventListener('click',function(){
 });
 
 /* ---------- En línea (db compartido) ---------- */
-var online={ready:false,canWrite:true,db:null,me:null,games:[],connected:false};
+var online={ready:false,canWrite:true,db:null,me:null,games:[],connected:false,snapAt:0,err:null};
 function nick(){var v=($('nick').value||'').trim().slice(0,16);return v||(S.addr?short(S.addr):'');}
 function onNote(t){$('on-note').textContent=t;}
+/* Diagnóstico y filtro de antigüedad. El reloj es el de cada dispositivo: se tolera un margen (SKEW) y el panel avisa si hay desfase. */
+var TTL=12*3600e3,SKEW=30*60e3;
+function backend(){var m=window.MC_MODE;return m==='firebase'?'firebase':m==='local'?'local':m==='error'?'error':'claude';}
+function setErr(ctx,e){var c=(e&&(e.code||e.message))||e||'desconocido';online.err={t:Date.now(),msg:ctx+': '+c};renderDiag();}
+function lobbyStats(){
+  var now=Date.now(),me=online.me,s={read:online.games.length,openOther:0,openOwn:0,stale:0,future:0};
+  online.games.forEach(function(g){
+    if(g.status!=='open')return;
+    if(g.host===me){s.openOwn++;return;}
+    var age=now-(g.updatedAt||0);
+    if(age>TTL+SKEW)s.stale++;else s.openOther++;
+    if(age<-SKEW)s.future++;
+  });
+  return s;
+}
+function diagWhy(st){
+  var be=backend(),m=[];
+  if(window.MC_ERR)m.push('El backend no arrancó: '+window.MC_ERR);
+  if(window.MC_CFG_ERR)m.push('config.js no se pudo cargar; se usa el backend local.');
+  if(!online.me)m.push('Todavía no hay identidad (revisa tu sesión o espera a que conecte).');
+  else if(!online.ready)m.push('Sin conexión con el backend: mira el último error.');
+  else{
+    if(be==='local')m.push('Backend local: solo ves retos creados en este navegador. Para jugar entre dispositivos configura Firebase en config.js.');
+    if(!st.read)m.push('No hay ninguna partida en el backend. Si esperabas retos, comprueba que ambos lados usan el mismo proyecto Firebase (o #prueba en las dos pestañas).');
+    if(st.openOwn&&!st.openOther)m.push('Solo hay retos abiertos propios: tú no los ves en "Retos abiertos"; los demás sí.'+(!TEST&&be==='local'?' Sin #prueba, las pestañas de este navegador comparten identidad.':''));
+    if(st.stale)m.push(st.stale+' reto(s) abiertos están ocultos por tener más de 12 h. Si deberían ser recientes, el reloj del otro dispositivo va atrasado.');
+    if(st.future)m.push(st.future+' reto(s) tienen hora futura: el reloj del otro dispositivo va adelantado.');
+    if(st.openOther)m.push('Ves '+st.openOther+' reto(s) abierto(s) de otras personas.');
+    if(!m.length)m.push('No hay retos abiertos de otras personas ahora mismo.');
+  }
+  return m.join(' ');
+}
+function renderDiag(){
+  var box=$('diag-body');if(!box)return;
+  var st=lobbyStats(),me=online.me||'',tm=function(t){return new Date(t).toLocaleTimeString('es-MX');};
+  var rows=[['Backend',backend()],['Mi id',me?(me.length>14?me.slice(0,6)+'…'+me.slice(-6):me):'—'],['Modo prueba',TEST?'sí (pestaña '+TAB+')':'no'],['canWrite',online.canWrite?'sí':'no'],['Conectado',online.ready?'sí':'no'],
+    ['Último snapshot',online.snapAt?tm(online.snapAt):'—'],['Partidas leídas',String(st.read)],['Abiertas ajenas',String(st.openOther)],['Abiertas propias',String(st.openOwn)],['Ocultas por antigüedad',String(st.stale)],
+    ['Último error',online.err?tm(online.err.t)+' · '+online.err.msg:(window.MC_ERR||'ninguno')]];
+  box.textContent='';
+  var dl=document.createElement('dl');dl.className='diag-out';
+  rows.forEach(function(r){var a=document.createElement('dt'),b=document.createElement('dd');a.textContent=r[0];b.textContent=r[1];dl.appendChild(a);dl.appendChild(b);});
+  box.appendChild(dl);
+  var p=document.createElement('p');p.className='diag-why';p.textContent=diagWhy(st);box.appendChild(p);
+}
 function previewO(){
   var s=+$('ostake').value,pot=s*2,fee=Math.floor(pot*0.02);
   $('o-pot').textContent=sol(pot)+' SOL';$('o-fee').textContent=sol(fee)+' SOL';$('o-win').textContent=sol(pot-fee)+' SOL';
@@ -988,21 +1068,21 @@ function initOnline(n){
   if(!(window.claude&&window.claude.use)){if(n<40){onNote('Conectando…');setTimeout(function(){initOnline(n+1);},250);return;}onNote('El modo en línea no está disponible en esta vista. Abre la página publicada.');return;}
   Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(r){
     var db=r[0],user=r[1];
-    if(!db){onNote('El modo en línea no está disponible en esta vista.');return;}
+    if(!db){var why=window.MC_ERR||'';if(why)setErr('inicio',why);onNote(why?'No se pudo iniciar el modo en línea: '+why:'El modo en línea no está disponible en esta vista.');return;}
     return Promise.all([user?user.id():null,user?user.can('data.write'):null]).then(function(x){
       online.db=db;online.me=x[0]&&(TEST?x[0]+':'+TAB:x[0]);
       if(!online.me){onNote('Inicia sesión en claude.ai para jugar en línea.');return;}
       if(x[1]===false){online.canWrite=false;}
       onNote('Conectando con otros jugadores…');
-      var timer=setTimeout(function(){onNote('Todavía no hay conexión; sigo intentando…');},10000);
+      var timer=setTimeout(function(){setErr('conexión','sin respuesta del backend tras 10 s');onNote(backend()==='firebase'?'Firestore no responde; revisa la configuración de config.js y las reglas. Sigo intentando…':'Todavía no hay conexión; sigo intentando…');},10000);
       db.collection('games').orderBy('updatedAt','desc').limit(40).onSnapshot(function(snap){
-        clearTimeout(timer);online.connected=true;online.ready=true;
+        clearTimeout(timer);online.connected=true;online.ready=true;online.snapAt=Date.now();
         online.games=snap.docs.map(function(d){return Object.assign({id:d.id},d.data());});scanSettle();
         onNote(online.canWrite?'Conectado'+(window.MC_MODE==='local'?' · backend local: solo pestañas de este navegador':'')+(TEST?' (modo prueba, pestaña '+TAB+')':'')+'. Crea un reto abierto o acepta uno de la lista.':'Tienes acceso de solo lectura: hace falta permiso de Colaborador para jugar en línea.');
         updateControls();syncOnline();
-      },function(){clearTimeout(timer);online.ready=false;onNote('Se perdió la conexión con la demo en línea.');updateControls();});
+      },function(err){clearTimeout(timer);online.ready=false;setErr('lectura de partidas',err);onNote(err&&err.code==='permission-denied'?'Firestore rechazó la lectura (permission-denied). Revisa firestore.rules.':'Se perdió la conexión con la demo en línea.'+(err&&err.code?' ('+err.code+')':''));updateControls();});
     });
-  }).catch(function(){onNote('El modo en línea no está disponible en esta vista.');});
+  }).catch(function(e){setErr('inicio',e);onNote('No se pudo iniciar el modo en línea: '+((e&&e.message)||e||'error desconocido'));});
 }
 function li(text,btns){
   var el=document.createElement('li'),sp=document.createElement('span');sp.textContent=text;el.appendChild(sp);
@@ -1011,12 +1091,14 @@ function li(text,btns){
   if(btns.length)el.appendChild(box);return el;
 }
 function renderLobby(){
-  var lob=$('lobby'),mine=$('mine');lob.innerHTML='';mine.innerHTML='';
+  var lob=$('lobby'),mine=$('mine');lob.innerHTML='';mine.innerHTML='';renderDiag();
   if(!online.ready){lob.appendChild(li('Sin conexión',[]));mine.appendChild(li('Sin conexión',[]));return;}
-  var now=Date.now(),a=active(),me=online.me;
-  var open=online.games.filter(function(g){return g.status==='open'&&g.host!==me&&now-g.updatedAt<12*3600e3;});
+  var now=Date.now(),a=active(),me=online.me,st=lobbyStats();
+  if(backend()==='local')lob.appendChild(li('Backend local: los retos solo los ven pestañas de este navegador (abre varias con #prueba). Para jugar entre dispositivos configura Firebase en config.js.',[]));
+  if(st.openOwn>0)lob.appendChild(li('Tu reto aparece en Mis partidas; otros jugadores lo verán en su lista.'+(!TEST&&backend()==='local'?' Sin #prueba, tus pestañas comparten identidad y no verían tu reto como ajeno.':''),[]));
+  var open=online.games.filter(function(g){return g.status==='open'&&g.host!==me&&now-(g.updatedAt||0)<=TTL+SKEW;});
   open.forEach(function(g){lob.appendChild(li((g.hostName||'Jugador')+' · apuesta '+sol(g.stake)+' SOL',[{label:'Aceptar',disabled:a||!online.canWrite,fn:function(){joinGame(g.id);}}]));});
-  if(!open.length)lob.appendChild(li('No hay retos abiertos de otras personas.',[]));
+  if(!open.length)lob.appendChild(li('No hay retos abiertos de otras personas.'+(st.stale?' ('+st.stale+' oculto(s) por antigüedad; mira el diagnóstico.)':''),[]));
   var my=online.games.filter(function(g){return (g.host===me||g.guest===me)&&g.status!=='done';});
   my.forEach(function(g){
     var opp=g.host===me?(g.guestName||''):(g.hostName||'');
@@ -1035,7 +1117,7 @@ function createOnline(){
     var d={status:'open',stake:stake,host:online.me,hostName:nick()||'Jugador',guest:null,guestName:'',moves:[],fen:new Chess().fen(),turn:'w',last:null,result:null,reason:'',createdAt:now,updatedAt:now};
     db.doc('games/'+id).set(d).then(function(){S.paid[id]=stake;save();
       $('online-result').hidden=true;startOnline(id,'w',Object.assign({id:id},d));
-    }).catch(function(){post('Reembolso: no se pudo crear el reto',stake);msg('No se pudo crear el reto. Inténtalo de nuevo.');});
+    }).catch(function(e){setErr('crear reto',e);post('Reembolso: no se pudo crear el reto',stake);msg('No se pudo crear el reto. Inténtalo de nuevo.');});
   });
 }
 $('go-online').addEventListener('click',createOnline);
@@ -1056,7 +1138,7 @@ function joinGame(id){
           startOnline(id,'b',Object.assign({id:id},d,{guest:online.me,guestName:nick()||'Jugador',status:'playing'}));
         });
       });
-    }).catch(function(){refund('no se pudo unir');msg('No se pudo unir a la partida.');});
+    }).catch(function(e){setErr('unirse',e);refund('no se pudo unir');msg('No se pudo unir a la partida.');});
   });
 }
 function cancelOnline(id){
@@ -1067,7 +1149,7 @@ function cancelOnline(id){
       post('Reembolso del escrow: reto cancelado',d.stake);
       if(G&&G.gid===id){G=null;renderBoard();updateControls();msg('Reto cancelado.');}
     });
-  }).catch(function(){msg('No se pudo cancelar el reto.');});
+  }).catch(function(e){setErr('cancelar',e);msg('No se pudo cancelar el reto.');});
 }
 function openOnline(id){
   if(active()&&!(G&&G.gid===id))return;
@@ -1117,11 +1199,11 @@ function pushOnlineMove(mv){
     else{upd.result='d';upd.reason=g.in_stalemate()?'rey ahogado':'tablas';}
   }
   msg(upd.status==='done'?'':'Jugada enviada. Turno del rival.');
-  online.db.doc('games/'+G.gid).update(upd).catch(function(){msg('No se pudo enviar la jugada. Revisa tu conexión.');});
+  online.db.doc('games/'+G.gid).update(upd).catch(function(e){setErr('enviar jugada',e);msg('No se pudo enviar la jugada. Revisa tu conexión.');});
 }
 function resignOnline(){
   online.db.doc('games/'+G.gid).update({status:'done',result:G.myColor==='w'?'b':'w',reason:'rendición',updatedAt:Date.now()})
-    .catch(function(){msg('No se pudo registrar la rendición.');});
+    .catch(function(e){setErr('rendición',e);msg('No se pudo registrar la rendición.');});
 }
 function settleOnline(d,my){
   if(S.settled[d.id])return false;
@@ -1242,6 +1324,7 @@ $('reset').addEventListener('click',function(){
 $('nick').value=S.nick||'';
 renderAll();initOnline();setInterval(function(){mkPulse(false);},45000);
 if(S.addr)msg('Elige un modo de juego para empezar.');
+});
 })();
 </script>
 
