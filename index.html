@@ -442,6 +442,7 @@ function fsDb(cfg){
   var B='https://www.gstatic.com/firebasejs/10.12.2/';
   return ld(B+'firebase-app-compat.js').then(function(){return ld(B+'firebase-firestore-compat.js');}).then(function(){
     var f=firebase.firestore(firebase.initializeApp(cfg));
+    try{f.settings({experimentalAutoDetectLongPolling:true,merge:true});}catch(e){}
     function q(r){return {orderBy:function(a,b){return q(r.orderBy(a,b));},limit:function(n){return q(r.limit(n));},onSnapshot:function(a,b){return r.onSnapshot(a,b);}};}
     function d(r){return {id:r.id,path:r.path,get:function(){return r.get();},set:function(x){return r.set(x);},update:function(x){return r.update(x);},'delete':function(){return r['delete']();},
       acquire:function(o){var L=f.collection('leases').doc(r.id),now=Date.now();
