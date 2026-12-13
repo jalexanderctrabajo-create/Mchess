@@ -10,4 +10,3 @@ window.MC_FIREBASE = {
   messagingSenderId: "75692101304",
   appId: "1:75692101304:web:3039c093cd67bbbd562e4d"
 };
-*/
