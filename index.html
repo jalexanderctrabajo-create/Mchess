@@ -47,7 +47,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--font-body);
   padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.wrap{max-width:1680px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 h1,h2,h3{font-family:var(--font-head);margin:0;text-wrap:balance}
 h1{font-size:1.45rem;letter-spacing:-.01em;line-height:1.1}
 h2{font-size:1.05rem}
@@ -74,8 +74,6 @@ h3{font-size:.92rem}
 .note{margin:0;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:.88rem;background:var(--surface)}
 .note b{color:var(--fg)}
 
-.grid{display:grid;grid-template-columns:minmax(0,580px) minmax(0,1fr);gap:24px;align-items:start}
-@media (max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
 .statusrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
 .status{min-height:1.5em;font-weight:500;flex:1 1 220px;min-width:0}
 .potpill{font:600 .78rem var(--font-mono);color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent);padding:3px 11px;border-radius:999px;white-space:nowrap}
@@ -130,11 +128,47 @@ h3{font-size:.92rem}
 
 /* Panel lateral */
 .side{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;min-width:0;overflow:hidden}
-.tabs{display:flex;overflow-x:auto;gap:4px;padding:10px 10px 0;border-bottom:1px solid var(--line)}
-.tab{flex:1 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;font:600 .9rem var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0}
-.tab:hover{color:var(--fg)}
-.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);background:var(--accent-soft)}
+/* Disposición: menú lateral | tablero grande | panel */
+.grid{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(340px,400px);gap:20px;align-items:start}
+.rail{position:sticky;top:12px;display:flex;flex-direction:column;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 10px;min-height:calc(100dvh - 40px)}
+.rail .brand{padding:0 6px;gap:10px}
+.rail h1{font-size:1.15rem}
+.rail .mark{width:36px;height:36px;border-radius:10px}
+.rail .mark svg{width:25px;height:25px}
+.rail .right{margin-top:auto;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.rail .net{align-self:flex-start}
+.rail .wchip{flex-wrap:wrap;border-radius:14px;padding:8px 10px;gap:6px 10px}
+.rail #hconnect{width:100%}
+.acc{display:flex;flex-direction:column;gap:8px}
+.rail #acc-in{width:100%}
+.accbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.accname{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 90px}
+.accname b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88rem}
+.accname .badge{align-self:flex-start}
+.acc-err{margin:0;color:var(--bad);font-size:.78rem}
+.tabs{display:flex;flex-direction:column;gap:4px}
+.tab{display:flex;align-items:center;gap:10px;background:none;border:0;border-left:3px solid transparent;padding:11px 12px;font:600 .95rem var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap;border-radius:8px;text-align:left}
+.tab svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab:hover{color:var(--fg);background:var(--surface2)}
+.tab[aria-selected="true"]{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft)}
 .tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+section[aria-label="Tablero"]{width:min(100%,max(340px,calc(100dvh - 210px)));justify-self:center}
+.side{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto}
+.mvbox{border-top:1px solid var(--line);padding:12px 16px 16px}
+.mvbox .mv{margin-top:8px;max-height:220px}
+@media (max-width:1180px){
+  .grid{grid-template-columns:minmax(0,1fr) minmax(320px,380px)}
+  .rail{grid-column:1/-1;position:static;min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px}
+  .rail .right{margin-top:0;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .rail #hconnect{width:auto}
+  .tabs{flex-direction:row;overflow-x:auto;order:3;width:100%}
+  .tab{border-left:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0}
+  .tab[aria-selected="true"]{border-bottom-color:var(--accent)}
+}
+@media (max-width:880px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;max-height:none;overflow:hidden}
+}
 .panel{padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .field{display:flex;flex-direction:column;gap:4px;flex:1 1 140px;min-width:0}
@@ -244,7 +278,8 @@ body{overflow-x:clip}
 </svg>
 
 <main class="wrap">
-  <header class="top">
+    <div class="grid">
+    <aside class="rail" aria-label="Menú">
     <div class="brand">
       <div class="mark" aria-hidden="true"><svg viewBox="0 0 45 45"><use href="#pc-n"/></svg></div>
       <div>
@@ -252,7 +287,24 @@ body{overflow-x:clip}
         
       </div>
     </div>
+    <div class="tabs" role="tablist" aria-label="Secciones">
+        <button class="tab" role="tab" id="tab-reto" aria-selected="true" aria-controls="p-reto" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/></svg><span>Contra bot</span></button>
+        <button class="tab" role="tab" id="tab-linea" aria-selected="false" aria-controls="p-linea" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>En línea</span></button>
+        <button class="tab" role="tab" id="tab-torneo" aria-selected="false" aria-controls="p-torneo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v2a3 3 0 0 0 4 3M16 6h4v2a3 3 0 0 1-4 3M12 13v4M8 20h8M10 17h4"/></svg><span>Torneo</span></button>
+        <button class="tab" role="tab" id="tab-tienda" aria-selected="false" aria-controls="p-tienda" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg><span>Market</span></button>
+        <button class="tab" role="tab" id="tab-wallet" aria-selected="false" aria-controls="p-wallet" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7l2-3h10M16 14h2"/></svg><span>Wallet</span></button>
+        <button class="tab" role="tab" id="tab-admin" aria-selected="false" aria-controls="p-admin" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Equipo</span></button>
+      </div>
     <div class="right">
+      <div id="acc" class="acc" hidden>
+        <button id="acc-in" class="btn sm" type="button" hidden>Iniciar sesión con Google</button>
+        <div id="acc-box" class="accbox" hidden>
+          <span class="av" id="acc-av" aria-hidden="true"></span>
+          <span class="accname"><b id="acc-name"></b><span class="badge" id="acc-role"></span></span>
+          <button id="acc-out" class="btn ghost sm" type="button">Salir</button>
+        </div>
+        <p id="acc-err" class="acc-err" role="status" hidden></p>
+      </div>
       <span class="net"><i aria-hidden="true"></i>DEVNET · SIMULADA</span>
       <button id="hconnect" class="btn sm" type="button">Conectar wallet</button>
       <div id="wchip" class="wchip" hidden aria-live="polite">
@@ -261,8 +313,7 @@ body{overflow-x:clip}
         <span id="badge" class="badge" hidden>Gambito</span>
       </div>
     </div>
- 
-    <div class="grid">
+  </aside>
     <section aria-label="Tablero">
       <div class="statusrow">
         <div id="status" class="status" role="status">Conecta tu wallet y elige un modo de juego.</div>
@@ -281,17 +332,10 @@ body{overflow-x:clip}
         <button id="resign" class="btn ghost" type="button" disabled>Rendirme</button>
         <span id="turn" class="muted"></span>
       </div>
-      <ol class="mv" id="mv" aria-label="Jugadas"></ol>
+      
     </section>
 
     <section class="side">
-      <div class="tabs" role="tablist" aria-label="Secciones">
-        <button class="tab" role="tab" id="tab-reto" aria-selected="true" aria-controls="p-reto" type="button">Contra bot</button>
-        <button class="tab" role="tab" id="tab-linea" aria-selected="false" aria-controls="p-linea" type="button">En línea</button>
-        <button class="tab" role="tab" id="tab-torneo" aria-selected="false" aria-controls="p-torneo" type="button">Torneo</button>
-        <button class="tab" role="tab" id="tab-tienda" aria-selected="false" aria-controls="p-tienda" type="button">Market</button>
-        <button class="tab" role="tab" id="tab-wallet" aria-selected="false" aria-controls="p-wallet" type="button">Wallet</button>
-      </div>
 
       <div class="panel" id="p-reto" role="tabpanel" aria-labelledby="tab-reto">
         <h2>Reto contra un rival simulado</h2>
@@ -329,8 +373,7 @@ body{overflow-x:clip}
         <h3>Mis partidas</h3>
         <ul class="steps" id="mine"></ul>
         <div id="online-result" class="result" hidden></div>
-        <details id="diag" class="diag"><summary>Diagnóstico de conexión</summary><div id="diag-body"></div></details>
-        <p class="muted small" style="margin:0">
+      </div>
 
       <div class="panel" id="p-torneo" role="tabpanel" aria-labelledby="tab-torneo" hidden>
         <h2>Torneo de eliminación de 4 jugadores</h2>
@@ -392,6 +435,17 @@ body{overflow-x:clip}
         </div>
         <button id="reset" class="btn ghost" type="button">Reiniciar demo</button>
       </div>
+      <div class="panel" id="p-admin" role="tabpanel" aria-labelledby="tab-admin" hidden>
+        <h2>Herramientas del equipo</h2>
+        <details id="diag" class="diag" open><summary>Diagnóstico de conexión</summary><div id="diag-body"></div></details>
+        <h3>Retos abiertos (moderación)</h3>
+        <ul class="steps" id="mod-list"></ul>
+        <div id="adm-users" hidden style="display:flex;flex-direction:column;gap:14px">
+          <h3 style="margin:0">Usuarios y roles</h3>
+          <ul class="steps" id="adm-list"></ul>
+        </div>
+      </div>
+      <div class="mvbox"><h3>Jugadas</h3><ol class="mv" id="mv" aria-label="Jugadas"></ol></div>
     </section>
   </div>
 </main>
@@ -433,14 +487,45 @@ window.MC_TABREADY=new Promise(function(ok){
 (function(){
 if(window.claude)return;
 var uid;try{uid=localStorage.getItem('mc-uid');if(!uid){uid='u'+Math.random().toString(36).slice(2,10);localStorage.setItem('mc-uid',uid);}}catch(e){uid='u'+Math.random().toString(36).slice(2,10);}
-var user={id:function(){return Promise.resolve(uid);},can:function(){return Promise.resolve(true);}};
+/* Cuentas: con Firebase, inicio de sesión con Google y rol en users/{uid}. Sin Firebase (modo local) no hay seguridad real y el perfil local es admin. */
+var acc={mode:'',user:null,profile:null,ready:false,err:'',subs:[],
+  on:function(fn){acc.subs.push(fn);fn(acc);},
+  emit:function(){acc.subs.slice().forEach(function(fn){try{fn(acc);}catch(e){}});},
+  signIn:function(){return Promise.reject(new Error('sin cuentas'));},
+  signOut:function(){return Promise.resolve();}};
+acc.readyP=new Promise(function(r){acc.done=r;});
+window.MC_ACC=acc;
+var user={id:function(){return acc.readyP.then(function(){return acc.mode==='firebase'?(acc.user?acc.user.uid:null):uid;});},
+  can:function(){return acc.readyP.then(function(){return acc.mode==='firebase'?!!acc.user:true;});}};
+function fbAuth(app,f){
+  acc.mode='firebase';
+  var au=firebase.auth(app),prov=new firebase.auth.GoogleAuthProvider(),unsub=null;
+  function perr(e){acc.err=(e&&(e.code||e.message))||'error';}
+  acc.signIn=function(){acc.err='';acc.emit();return au.signInWithPopup(prov).catch(function(e){perr(e);acc.emit();throw e;});};
+  acc.signOut=function(){return au.signOut();};
+  au.onAuthStateChanged(function(u){
+    if(unsub){unsub();unsub=null;}
+    acc.profile=null;
+    acc.user=u?{uid:u.uid,name:u.displayName||'',email:u.email||'',photo:u.photoURL||''}:null;
+    if(!u){acc.ready=true;acc.done();acc.emit();return;}
+    var base=acc.user,ref=f.collection('users').doc(u.uid);
+    function give(role,name){acc.profile={uid:base.uid,name:name||base.name,email:base.email,photo:base.photo,role:role||'player'};}
+    ref.get().then(function(sn){if(!sn.exists)return ref.set({name:base.name,email:base.email,photo:base.photo,role:'player',createdAt:Date.now()});})
+      .catch(perr)
+      .then(function(){
+        acc.ready=true;acc.done();
+        unsub=ref.onSnapshot(function(sn){var d=sn.exists?sn.data():{};give(d.role,d.name);acc.emit();},function(e){perr(e);give('player');acc.emit();});
+      });
+  });
+}
 function clone(o){return o===undefined?undefined:JSON.parse(JSON.stringify(o));}
 function ld(src){return new Promise(function(ok,no){var t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=function(){no(new Error('no se pudo descargar '+src+' (sin conexión o bloqueado)'));};document.head.appendChild(t);});}
 function fsDb(cfg){
   var B='https://www.gstatic.com/firebasejs/10.12.2/';
-  return ld(B+'firebase-app-compat.js').then(function(){return ld(B+'firebase-firestore-compat.js');}).then(function(){
-    var f=firebase.firestore(firebase.initializeApp(cfg));
+  return ld(B+'firebase-app-compat.js').then(function(){return ld(B+'firebase-firestore-compat.js');}).then(function(){return ld(B+'firebase-auth-compat.js');}).then(function(){
+    var app=firebase.initializeApp(cfg),f=firebase.firestore(app);
     try{f.settings({experimentalAutoDetectLongPolling:true,merge:true});}catch(e){}
+    fbAuth(app,f);
     function q(r){return {orderBy:function(a,b){return q(r.orderBy(a,b));},limit:function(n){return q(r.limit(n));},onSnapshot:function(a,b){return r.onSnapshot(a,b);}};}
     function d(r){return {id:r.id,path:r.path,get:function(){return r.get();},set:function(x){return r.set(x);},update:function(x){return r.update(x);},'delete':function(){return r['delete']();},
       acquire:function(o){var L=f.collection('leases').doc(r.id),now=Date.now();
@@ -472,11 +557,12 @@ function localDb(){
         if(lim)ds=ds.slice(0,lim);next({docs:ds,size:ds.length,empty:!ds.length});};
       subs.push(run);setTimeout(run,0);return function(){subs=subs.filter(function(x){return x!==run;});};},
     doc:function(i){return d(n+'/'+(i||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,8))));}};}
+  acc.mode='local';acc.user={uid:uid,name:'',email:'',photo:''};acc.profile={uid:uid,name:'Modo local',email:'',photo:'',role:'admin'};acc.ready=true;acc.done();
   window.MC_MODE='local';return {collection:function(n){return q(n);},doc:d};
 }
 var cfg=window.MC_FIREBASE,P;
-if(cfg&&!cfg.projectId){window.MC_MODE='error';window.MC_ERR='config.js define MC_FIREBASE sin projectId.';P=Promise.resolve(null);}
-else if(cfg)P=fsDb(cfg).catch(function(e){window.MC_MODE='error';window.MC_ERR='Firebase no cargó: '+(e&&e.message||e);return null;});
+if(cfg&&!cfg.projectId){window.MC_MODE='error';window.MC_ERR='config.js define MC_FIREBASE sin projectId.';acc.ready=true;acc.done();P=Promise.resolve(null);}
+else if(cfg)P=fsDb(cfg).catch(function(e){window.MC_MODE='error';window.MC_ERR='Firebase no cargó: '+(e&&e.message||e);acc.ready=true;acc.done();return null;});
 else P=Promise.resolve(localDb());
 window.claude={use:function(n){return n==='user'?Promise.resolve(user):n==='db'?P:Promise.resolve(null);}};
 })();
@@ -529,7 +615,6 @@ function sign(title,rows){
     var no=document.createElement('button'),ok=document.createElement('button');
     no.type='button';no.className='btn ghost';no.textContent='Rechazar';ok.type='button';ok.className='btn';ok.textContent='Aprobar';
     bt.appendChild(no);bt.appendChild(ok);sh.appendChild(bt);
-    var n=document.createElement('p');n.className='muted small';n.style.margin='0';n.textContent='Simulación: no se envía nada a la red.';sh.appendChild(n);
     bg.appendChild(sh);document.body.appendChild(bg);var wr=document.querySelector('.wrap'),prev=document.activeElement;wr.inert=true;
     var done=function(v){document.removeEventListener('keydown',key);bg.remove();wr.inert=false;if(prev&&prev.focus)prev.focus();res(v);};
     var key=function(e){if(e.key==='Escape')done(false);};
@@ -1009,7 +1094,7 @@ $('go-torneo').addEventListener('click',function(){
 
 /* ---------- En línea (db compartido) ---------- */
 var online={ready:false,canWrite:true,db:null,me:null,games:[],connected:false,snapAt:0,err:null};
-function nick(){var v=($('nick').value||'').trim().slice(0,16);return v||(S.addr?short(S.addr):'');}
+function nick(){var v=($('nick').value||'').trim().slice(0,16);return v||(ACC&&ACC.mode==='firebase'&&ACC.profile&&ACC.profile.name?ACC.profile.name.slice(0,16):'')||(S.addr?short(S.addr):'');}
 function onNote(t){$('on-note').textContent=t;}
 /* Diagnóstico y filtro de antigüedad. El reloj es el de cada dispositivo: se tolera un margen (SKEW) y el panel avisa si hay desfase. */
 var TTL=12*3600e3,SKEW=30*60e3;
@@ -1062,24 +1147,26 @@ function previewO(){
 $('ostake').addEventListener('change',previewO);
 $('nick').addEventListener('change',function(){S.nick=($('nick').value||'').trim().slice(0,16);save();renderBars();});
 
-function initOnline(n){
+var initTok=0;
+function initOnline(n,tk){
   n=n||0;
-  if(!(window.claude&&window.claude.use)){if(n<40){onNote('Conectando…');setTimeout(function(){initOnline(n+1);},250);return;}onNote('El modo en línea no está disponible en esta vista. Abre la página publicada.');return;}
+  if(!n){tk=++initTok;if(online.unsub){try{online.unsub();}catch(e){}online.unsub=null;}if(usersUnsub){try{usersUnsub();}catch(e){}usersUnsub=null;}online.ready=false;online.games=[];online.me=null;}
+  if(!(window.claude&&window.claude.use)){if(n<40){onNote('Conectando…');setTimeout(function(){initOnline(n+1,tk);},250);return;}onNote('El modo en línea no está disponible en esta vista. Abre la página publicada.');return;}
   Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(r){
-    var db=r[0],user=r[1];
+    if(tk!==initTok)return;var db=r[0],user=r[1];
     if(!db){var why=window.MC_ERR||'';if(why)setErr('inicio',why);onNote(why?'No se pudo iniciar el modo en línea: '+why:'El modo en línea no está disponible en esta vista.');return;}
     return Promise.all([user?user.id():null,user?user.can('data.write'):null]).then(function(x){
-      online.db=db;online.me=x[0]&&(TEST?x[0]+':'+TAB:x[0]);
-      if(!online.me){onNote('Inicia sesión en claude.ai para jugar en línea.');return;}
-      if(x[1]===false){online.canWrite=false;}
+      if(tk!==initTok)return;online.db=db;online.me=x[0]&&(TEST?x[0]+':'+TAB:x[0]);
+      if(!online.me){onNote(ACC&&ACC.mode==='firebase'?'Inicia sesión con Google para jugar en línea.':'Inicia sesión en claude.ai para jugar en línea.');updateControls();return;}
+      online.canWrite=x[1]!==false;
       onNote('Conectando con otros jugadores…');
-      var timer=setTimeout(function(){setErr('conexión','sin respuesta del backend tras 10 s');onNote(backend()==='firebase'?'Firestore no responde; revisa la configuración de config.js y las reglas. Sigo intentando…':'Todavía no hay conexión; sigo intentando…');},10000);
-      db.collection('games').orderBy('updatedAt','desc').limit(40).onSnapshot(function(snap){
+      var timer=setTimeout(function(){if(tk!==initTok)return;setErr('conexión','sin respuesta del backend tras 10 s');onNote('Todavía no hay conexión; sigo intentando…');},10000);
+      online.unsub=db.collection('games').orderBy('updatedAt','desc').limit(40).onSnapshot(function(snap){
         clearTimeout(timer);online.connected=true;online.ready=true;online.snapAt=Date.now();
         online.games=snap.docs.map(function(d){return Object.assign({id:d.id},d.data());});scanSettle();
-        onNote(online.canWrite?'Conectado'+(window.MC_MODE==='local'?' · backend local: solo pestañas de este navegador':'')+(TEST?' (modo prueba, pestaña '+TAB+')':'')+'. Crea un reto abierto o acepta uno de la lista.':'Tienes acceso de solo lectura: hace falta permiso de Colaborador para jugar en línea.');
+        onNote(online.canWrite?'Conectado'+(TEST?' (modo prueba, pestaña '+TAB+')':'')+'. Crea un reto abierto o acepta uno de la lista.':'Tienes acceso de solo lectura: hace falta permiso de Colaborador para jugar en línea.');
         updateControls();syncOnline();
-      },function(err){clearTimeout(timer);online.ready=false;setErr('lectura de partidas',err);onNote(err&&err.code==='permission-denied'?'Firestore rechazó la lectura (permission-denied). Revisa firestore.rules.':'Se perdió la conexión con la demo en línea.'+(err&&err.code?' ('+err.code+')':''));updateControls();});
+      },function(err){clearTimeout(timer);online.ready=false;setErr('lectura de partidas',err);onNote(err&&err.code==='permission-denied'?'No hay permiso para leer las partidas en línea.':'Se perdió la conexión con la demo en línea.'+(err&&err.code?' ('+err.code+')':''));updateControls();});
     });
   }).catch(function(e){setErr('inicio',e);onNote('No se pudo iniciar el modo en línea: '+((e&&e.message)||e||'error desconocido'));});
 }
@@ -1090,7 +1177,7 @@ function li(text,btns){
   if(btns.length)el.appendChild(box);return el;
 }
 function renderLobby(){
-  var lob=$('lobby'),mine=$('mine');lob.innerHTML='';mine.innerHTML='';renderDiag();
+  var lob=$('lobby'),mine=$('mine');lob.innerHTML='';mine.innerHTML='';renderDiag();renderAdmin();
   if(!online.ready){lob.appendChild(li('Sin conexión',[]));mine.appendChild(li('Sin conexión',[]));return;}
   var now=Date.now(),a=active(),me=online.me,st=lobbyStats();
   var open=online.games.filter(function(g){return g.status==='open'&&g.host!==me&&now-(g.updatedAt||0)<=TTL+SKEW;});
@@ -1220,7 +1307,7 @@ function scanSettle(){
   if(n)msg('Se liquidaron '+n+' partida(s) en línea ya terminadas.');
 }
 function endOnline(d){
-  if(['jaque mate','rendición','rey ahogado','tablas'].indexOf(d.reason)<0)d=Object.assign({},d,{reason:'rendición'});
+  if(['jaque mate','rendición','rey ahogado','tablas','cancelado por moderación'].indexOf(d.reason)<0)d=Object.assign({},d,{reason:'rendición'});
   G.over=true;G.sel=null;G.moves=[];renderSquares();
   var win=d.result===G.myColor,draw=d.result==='d',gid=G.gid,html;
   d=Object.assign({},d,{id:gid,stake:S.paid[gid]||d.stake});
@@ -1234,6 +1321,89 @@ function endOnline(d){
   $('online-result').innerHTML=html;$('online-result').hidden=false;
   renderWallet();updateControls();
 }
+
+/* ---------- Cuentas, roles y herramientas del equipo ---------- */
+var ACC=window.MC_ACC||null,ROLE={player:'Jugador',moderator:'Moderador',admin:'Administrador'};
+var usersCache=[],usersUnsub=null,usersDb=null;
+function role(){return ACC&&ACC.profile&&ROLE[ACC.profile.role]?ACC.profile.role:'player';}
+function isStaff(){var r=role();return r==='admin'||r==='moderator';}
+function isAdmin(){return role()==='admin';}
+function accErrText(c){
+  c=String(c||'');
+  if(c.indexOf('popup-closed')>-1||c.indexOf('cancelled-popup')>-1)return '';
+  if(c.indexOf('unauthorized-domain')>-1)return 'Este sitio no está autorizado para iniciar sesión con Google.';
+  if(c.indexOf('operation-not-allowed')>-1)return 'El inicio de sesión con Google no está activado.';
+  if(c.indexOf('popup-blocked')>-1)return 'El navegador bloqueó la ventana de inicio de sesión.';
+  return 'No se pudo iniciar sesión ('+c+').';
+}
+function renderAccount(){
+  var box=$('acc');if(!box)return;
+  var fb=!!ACC&&ACC.mode==='firebase',lc=!!ACC&&ACC.mode==='local';
+  box.hidden=!(fb||lc);
+  var p=fb?(ACC.user?(ACC.profile||{name:ACC.user.name,role:'player'}):null):(lc?ACC.profile:null);
+  $('acc-in').hidden=!(fb&&!ACC.user);
+  $('acc-box').hidden=!p;
+  $('acc-out').hidden=!fb;
+  if(p){$('acc-name').textContent=p.name||'Cuenta';$('acc-role').textContent=ROLE[p.role]||ROLE.player;$('acc-av').textContent=(p.name||'?').charAt(0).toUpperCase();}
+  var t=ACC&&ACC.err?accErrText(ACC.err):'',er=$('acc-err');er.hidden=!t;er.textContent=t;
+  var staff=isStaff();$('tab-admin').hidden=!staff;
+  if(!staff&&!$('p-admin').hidden)showTab('reto');
+  if(staff)renderAdmin();
+}
+function renderAdmin(){
+  if(!isStaff()||!$('mod-list'))return;
+  var ml=$('mod-list');ml.innerHTML='';
+  if(!online.ready)ml.appendChild(li('Sin conexión',[]));
+  else{
+    var open=online.games.filter(function(g){return g.status==='open';});
+    open.forEach(function(g){var min=Math.max(0,Math.round((Date.now()-(g.updatedAt||0))/60000));
+      ml.appendChild(li((g.hostName||'Jugador')+' · '+sol(g.stake)+' SOL · hace '+min+' min',[{label:'Cerrar reto',fn:function(){modClose(g.id);}}]));});
+    if(!open.length)ml.appendChild(li('No hay retos abiertos.',[]));
+  }
+  $('adm-users').hidden=!isAdmin();
+  if(isAdmin())watchUsers();
+}
+function modClose(id){
+  if(!isStaff()||!online.db||!online.me)return;
+  var ref=online.db.doc('games/'+id);
+  ref.acquire({holder:online.me,ttlMs:5000}).then(function(l){if(!l.acquired){msg('Alguien se está uniendo a ese reto.');return null;}return ref.get();}).then(function(sn){
+    if(!sn)return;var d=sn.data();
+    if(!d||d.status!=='open'){msg('Ese reto ya no está abierto.');return;}
+    return ref.update({status:'done',result:'d',reason:'cancelado por moderación',updatedAt:Date.now()}).then(function(){msg('Reto cerrado. El depósito vuelve a quien lo creó.');});
+  }).catch(function(e){setErr('moderación',e);msg('No se pudo cerrar el reto.');});
+}
+function watchUsers(){
+  var ul=$('adm-list');
+  if(!ACC||ACC.mode!=='firebase'){ul.innerHTML='';ul.appendChild(li('La gestión de usuarios requiere cuentas de Firebase.',[]));return;}
+  if(!online.db||(usersUnsub&&usersDb===online.db))return;
+  if(usersUnsub){try{usersUnsub();}catch(e){}usersUnsub=null;}
+  usersDb=online.db;
+  usersUnsub=online.db.collection('users').limit(100).onSnapshot(function(snap){
+    usersCache=snap.docs.map(function(d){return Object.assign({id:d.id},d.data());});renderUsers();
+  },function(e){setErr('usuarios',e);});
+}
+function renderUsers(){
+  var ul=$('adm-list'),me=ACC&&ACC.user?ACC.user.uid:'';ul.innerHTML='';
+  usersCache.sort(function(a,b){return String(a.name||a.email||'').localeCompare(String(b.name||b.email||''));});
+  usersCache.forEach(function(u){
+    var el=document.createElement('li'),sp=document.createElement('span'),box=document.createElement('span');
+    sp.textContent=(u.name||'Sin nombre')+(u.email?' · '+u.email:'');box.style.display='flex';box.style.gap='6px';
+    var sel=document.createElement('select'),b=document.createElement('button');
+    sel.setAttribute('aria-label','Rol de '+(u.name||u.email||'usuario'));sel.style.width='auto';
+    ['player','moderator','admin'].forEach(function(r){var o=document.createElement('option');o.value=r;o.textContent=ROLE[r];if((u.role||'player')===r)o.selected=true;sel.appendChild(o);});
+    b.type='button';b.className='btn sm';b.textContent='Guardar';
+    if(u.id===me){sel.disabled=true;b.disabled=true;}
+    b.addEventListener('click',function(){
+      b.disabled=true;
+      online.db.doc('users/'+u.id).update({role:sel.value,updatedAt:Date.now()}).then(function(){msg('Rol actualizado.');b.disabled=false;})
+        .catch(function(e){setErr('cambiar rol',e);msg('No se pudo cambiar el rol.');b.disabled=false;});
+    });
+    box.appendChild(sel);box.appendChild(b);el.appendChild(sp);el.appendChild(box);ul.appendChild(el);
+  });
+  if(!usersCache.length)ul.appendChild(li('Todavía no hay usuarios.',[]));
+}
+$('acc-in').addEventListener('click',function(){if(ACC)ACC.signIn().catch(function(){});});
+$('acc-out').addEventListener('click',function(){if(ACC)ACC.signOut();});
 
 /* ---------- Wallet ---------- */
 function connect(){
@@ -1305,7 +1475,7 @@ function renderWallet(){
 function renderAll(){renderBoard();renderWallet();previewReto();previewT();previewO();previewW();updateControls();renderBracket();}
 
 /* ---------- Pestañas ---------- */
-var TABS=['reto','linea','torneo','tienda','wallet'];
+var TABS=['reto','linea','torneo','tienda','wallet','admin'];
 function showTab(id){TABS.forEach(function(t){var on=t===id;$('tab-'+t).setAttribute('aria-selected',on);$('p-'+t).hidden=!on;});}
 TABS.forEach(function(t){$('tab-'+t).addEventListener('click',function(){showTab(t);});});
 
@@ -1320,6 +1490,13 @@ $('reset').addEventListener('click',function(){
 
 $('nick').value=S.nick||'';
 renderAll();initOnline();setInterval(function(){mkPulse(false);},45000);
+if(ACC){var lastUid;ACC.on(function(){
+  renderAccount();
+  if(!ACC.ready)return;
+  var u=ACC.mode==='firebase'?(ACC.user?ACC.user.uid:null):'local';
+  if(lastUid!==undefined&&u!==lastUid)initOnline();
+  lastUid=u;
+});}
 if(S.addr)msg('Elige un modo de juego para empezar.');
 });
 })();
