@@ -1094,11 +1094,9 @@ function renderLobby(){
   var lob=$('lobby'),mine=$('mine');lob.innerHTML='';mine.innerHTML='';renderDiag();
   if(!online.ready){lob.appendChild(li('Sin conexión',[]));mine.appendChild(li('Sin conexión',[]));return;}
   var now=Date.now(),a=active(),me=online.me,st=lobbyStats();
-  if(backend()==='local')lob.appendChild(li('Backend local: los retos solo los ven pestañas de este navegador (abre varias con #prueba). Para jugar entre dispositivos configura Firebase en config.js.',[]));
-  if(st.openOwn>0)lob.appendChild(li('Tu reto aparece en Mis partidas; otros jugadores lo verán en su lista.'+(!TEST&&backend()==='local'?' Sin #prueba, tus pestañas comparten identidad y no verían tu reto como ajeno.':''),[]));
   var open=online.games.filter(function(g){return g.status==='open'&&g.host!==me&&now-(g.updatedAt||0)<=TTL+SKEW;});
   open.forEach(function(g){lob.appendChild(li((g.hostName||'Jugador')+' · apuesta '+sol(g.stake)+' SOL',[{label:'Aceptar',disabled:a||!online.canWrite,fn:function(){joinGame(g.id);}}]));});
-  if(!open.length)lob.appendChild(li('No hay retos abiertos de otras personas.'+(st.stale?' ('+st.stale+' oculto(s) por antigüedad; mira el diagnóstico.)':''),[]));
+  if(!open.length)lob.appendChild(li('No hay retos abiertos de otras personas.',[]));
   var my=online.games.filter(function(g){return (g.host===me||g.guest===me)&&g.status!=='done';});
   my.forEach(function(g){
     var opp=g.host===me?(g.guestName||''):(g.hostName||'');
